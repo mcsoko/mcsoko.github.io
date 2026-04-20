@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Sokolowski — Principal Infrastructure Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --red: #C4283A; --red-light: #D4434F;
+  --bg: #FAFAF8; --bg-warm: #F5F3EF; --bg-code: #F0EDE8;
+  --text: #1A1A1A; --text-body: #3D3D3D; --text-muted: #6B6B6B;
+  --text-caption: #8A8A8A; --border: #E0DCD4; --border-light: #EBE8E2;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Source Sans 3', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  --max-w: 820px;
+  --pink: #C4283A; --cyan: #1A6B7A; --purple: #6B3FA0;
+  --green: #2D7A4F; --orange: #B87333; --yellow: #9A7B2D;
+  --ice: #4A6B8A; --cmd-red: #A03030;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text-body);
+  font-family: var(--sans); font-size: 17px; line-height: 1.72;
+  padding: 50px 0 70px;
+}
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+  background: var(--red); z-index: 100; transition: width 0.1s linear;
+}
+#header {
+  position: fixed; top: 2px; left: 0; right: 0; z-index: 50;
+  height: 48px; background: rgba(250,250,248,0.97);
+  border-bottom: 1px solid var(--border-light);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  display: flex; align-items: center; padding: 0 28px;
+}
+#header-title {
+  font-family: var(--serif); font-size: 14px; font-weight: 700;
+  color: var(--text); letter-spacing: 0.3px; cursor: pointer;
+}
+#header-title span { color: var(--red); }
+#header-nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+.header-link {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-caption);
+  padding: 6px 12px; border-radius: 4px; cursor: pointer; border: none;
+  background: transparent; transition: all 0.2s;
+}
+.header-link:hover { color: var(--text); background: rgba(0,0,0,0.03); }
+.header-link.active { color: var(--red); }
+#toc-toggle {
+  width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border);
+  background: white; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; font-size: 14px; color: var(--text-muted);
+  margin-left: 12px; transition: all 0.2s;
+}
+#toc-toggle:hover { border-color: var(--red); color: var(--red); }
+#search-btn {
+  width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border);
+  background: white; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; font-size: 16px; color: var(--text-muted);
+  margin-left: 6px; transition: all 0.2s;
+}
+#search-btn:hover { border-color: var(--red); color: var(--red); }
+#toc-panel {
+  position: fixed; top: 50px; right: 0; width: 300px; bottom: 56px;
+  background: white; border-left: 1px solid var(--border-light);
+  z-index: 40; transform: translateX(100%); transition: transform 0.3s ease;
+  overflow-y: auto; padding: 24px 20px;
+}
+#toc-panel.open { transform: translateX(0); }
+#toc-panel h3 {
+  font-family: var(--serif); font-size: 14px; font-weight: 700;
+  color: var(--text); margin-bottom: 16px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.toc-section { margin-bottom: 16px; }
+.toc-section-title {
+  font-family: var(--sans); font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 6px;
+}
+.toc-link {
+  display: block; font-size: 13px; color: var(--text-muted); padding: 3px 0 3px 12px;
+  text-decoration: none; border-left: 2px solid transparent; transition: all 0.2s; cursor: pointer;
+}
+.toc-link:hover { color: var(--text); border-left-color: var(--border); }
+.toc-link.active { color: var(--red); border-left-color: var(--red); font-weight: 600; }
+#search-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200;
+  background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+  display: none; align-items: flex-start; justify-content: center; padding-top: 100px;
+}
+#search-overlay.open { display: flex; }
+#search-box {
+  width: 560px; max-width: 90vw; background: white;
+  border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15); overflow: hidden;
+}
+#search-input {
+  width: 100%; background: transparent; border: none;
+  border-bottom: 1px solid var(--border-light);
+  padding: 16px 20px; color: var(--text); font-family: var(--mono);
+  font-size: 14px; outline: none;
+}
+#search-input::placeholder { color: var(--text-caption); }
+#search-results { max-height: 360px; overflow-y: auto; padding: 8px; }
+.search-result {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  border-radius: 6px; cursor: pointer; transition: background 0.15s;
+}
+.search-result:hover, .search-result.selected { background: var(--bg-warm); }
+.search-result .sr-type {
+  font-size: 8px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 6px;
+  border-radius: 3px; border: 1px solid; white-space: nowrap; min-width: 48px;
+  text-align: center; font-family: var(--mono);
+}
+.search-result .sr-name { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.search-result .sr-desc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.search-empty { padding: 20px; text-align: center; color: var(--text-caption); font-size: 13px; }
+.chapter {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 28px;
+}
+.chapter-divider {
+  text-align: center; padding: 80px 28px 48px;
+  border-top: 1px solid var(--border);
+  max-width: var(--max-w); margin: 0 auto;
+  scroll-margin-top: 40px;
+}
+.chapter-divider:first-of-type { border-top: none; padding-top: 0; }
+.chapter-number {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 12px;
+}
+.chapter-title {
+  font-family: var(--serif); font-size: 36px; font-weight: 800;
+  color: var(--text); line-height: 1.2; margin-bottom: 12px;
+}
+.chapter-subtitle {
+  font-family: var(--sans); font-size: 16px; color: var(--text-muted);
+  font-weight: 300; max-width: 540px; margin: 0 auto;
+}
+#landing {
+  padding: 80px 28px 60px; text-align: center;
+  max-width: var(--max-w); margin: 0 auto;
+}
+.landing-eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--red); margin-bottom: 20px;
+}
+.landing-headline {
+  font-family: var(--serif); font-size: 42px; font-weight: 800;
+  color: var(--text); line-height: 1.15; margin-bottom: 20px;
+}
+.landing-body {
+  font-size: 18px; line-height: 1.7; color: var(--text-muted);
+  max-width: 600px; margin: 0 auto 36px; font-weight: 300;
+}
+.landing-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.landing-cta {
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  letter-spacing: 0.5px; padding: 12px 28px; border-radius: 6px;
+  cursor: pointer; border: 1px solid var(--border); background: white;
+  color: var(--text-muted); transition: all 0.2s;
+}
+.landing-cta:hover { border-color: var(--text-muted); color: var(--text); }
+.landing-cta.primary {
+  background: var(--red); border-color: var(--red); color: white;
+}
+.landing-cta.primary:hover { background: var(--red-light); border-color: var(--red-light); }
+.pillar-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  max-width: var(--max-w); margin: 48px auto; padding: 0 28px;
+}
+.pillar-card {
+  border: 1px solid var(--border); border-radius: 8px; padding: 24px;
+  background: white; transition: all 0.2s;
+}
+.pillar-card:hover { border-color: var(--text-caption); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.pillar-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--red); margin-bottom: 10px;
+}
+.pillar-card h3 { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.pillar-card p { font-size: 14px; line-height: 1.65; color: var(--text-muted); }
+.subsection {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 28px 48px;
+  scroll-margin-top: 80px;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.subsection.revealed { opacity: 1; transform: translateY(0); }
+.subsection-title {
+  font-family: var(--serif); font-size: 24px; font-weight: 700;
+  color: var(--text); margin-bottom: 6px;
+}
+.subsection-desc {
+  font-size: 14px; color: var(--text-muted); margin-bottom: 20px; font-weight: 300;
+}
+.accordion { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 8px; background: white; overflow: hidden; }
+.accordion-header {
+  padding: 14px 20px; cursor: pointer; display: flex; align-items: center;
+  justify-content: space-between; font-family: var(--sans); font-size: 14px;
+  font-weight: 600; color: var(--text); transition: background 0.2s;
+}
+.accordion-header:hover { background: var(--bg-warm); }
+.accordion-arrow { font-size: 12px; color: var(--text-caption); transition: transform 0.3s; }
+.accordion.open .accordion-arrow { transform: rotate(180deg); }
+.accordion-body {
+  max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+  padding: 0 20px;
+}
+.accordion.open .accordion-body { max-height: 2000px; padding: 0 20px 16px; }
+.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.card-grid.single { grid-template-columns: 1fr; }
+.card-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+.ed-card {
+  border: 1px solid var(--border); border-radius: 8px; padding: 20px;
+  background: white; transition: border-color 0.2s;
+}
+.ed-card:hover { border-color: var(--text-caption); }
+.ed-card h3 {
+  font-family: var(--serif); font-size: 16px; font-weight: 700;
+  color: var(--text); margin-bottom: 8px;
+}
+.ed-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 6px; }
+details.ed-card { cursor: pointer; }
+details.ed-card summary { list-style: none; position: relative; outline: none; }
+details.ed-card summary::-webkit-details-marker,
+details.ed-card summary::marker { display: none; }
+details.ed-card summary::after {
+  content: '▸'; position: absolute; top: 0; right: 0;
+  font-size: 14px; color: var(--text-caption); transition: transform 0.2s ease;
+}
+details.ed-card[open] summary::after { transform: rotate(90deg); }
+.card-expand {
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-family: var(--sans); font-size: 13px; line-height: 1.65; color: var(--text-body);
+}
+.card-expand ul { margin: 8px 0 8px 16px; list-style: disc; }
+.card-expand li { margin-bottom: 4px; }
+.node {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+  border-radius: 4px; font-size: 11px; font-family: var(--mono);
+  cursor: default; margin: 2px 1px; border: 1px solid; transition: all 0.2s; white-space: nowrap;
+}
+.node-agent { background: rgba(196,40,58,0.06); border-color: rgba(196,40,58,0.25); color: var(--pink); }
+.node-skill { background: rgba(26,107,122,0.06); border-color: rgba(26,107,122,0.25); color: var(--cyan); }
+.node-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+.phase-box {
+  background: white; border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px 20px; margin-bottom: 12px; transition: border-color 0.2s;
+}
+.phase-box:hover { border-color: var(--text-caption); }
+.phase-label { font-family: var(--mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-caption); margin-bottom: 2px; }
+.phase-title { font-family: var(--serif); font-size: 16px; font-weight: 700; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border-light); color: var(--text); }
+.step-note { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+#nav-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+  height: 56px; background: #FAFAF8; border-top: 1px solid #E0DFDB;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.04);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--sans); transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.nav-inner {
+  max-width: 960px; width: 100%; display: flex;
+  align-items: center; justify-content: space-between; padding: 0 28px;
+}
+.nav-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: none; border: 1px solid var(--border); border-radius: 6px;
+  padding: 8px 16px; cursor: pointer; font-family: var(--sans);
+  font-size: 12px; color: var(--text-muted); transition: all 0.2s; min-width: 160px;
+}
+.nav-btn:hover { border-color: var(--red); color: var(--text); }
+.nav-btn.prev { justify-content: flex-start; }
+.nav-btn.next { justify-content: flex-end; }
+.nav-btn .nav-arrow { font-size: 14px; }
+.nav-btn .nav-label { font-size: 11px; font-weight: 600; letter-spacing: 0.3px; }
+.nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.nav-chapter-label {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.5px; color: var(--text); transition: all 0.3s ease;
+}
+.nav-dots { display: flex; gap: 4px; align-items: center; }
+.nav-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border); cursor: pointer;
+  transition: all 0.3s ease; border: none; padding: 0;
+}
+.nav-dot:hover { background: var(--text-caption); transform: scale(1.3); }
+.nav-dot.active { background: var(--red); transform: scale(1.2); }
+/* Custom additions */
+.headshot {
+  width: 110px; height: 110px; border-radius: 50%;
+  border: 3px solid var(--border); margin: 0 auto 24px;
+  display: block; object-fit: cover;
+}
+.tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tag {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 4px;
+  border: 1px solid var(--border); color: var(--text-muted); background: var(--bg-warm);
+}
+.tag.red { border-color: rgba(196,40,58,0.3); color: var(--red); background: rgba(196,40,58,0.04); }
+.contact-row { display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
+.contact-card {
+  border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px;
+  background: white; display: flex; align-items: center; gap: 16px;
+  transition: border-color 0.2s; text-decoration: none; cursor: pointer;
+}
+.contact-card:hover { border-color: var(--red); }
+.contact-icon {
+  width: 38px; height: 38px; border-radius: 7px;
+  background: rgba(196,40,58,0.06); border: 1px solid rgba(196,40,58,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0; font-family: var(--mono); font-weight: 700; color: var(--red);
+}
+.contact-label { font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-caption); margin-bottom: 2px; }
+.contact-value { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--text); }
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.photo-grid img { width: 100%; border-radius: 8px; border: 1px solid var(--border); aspect-ratio: 4/3; object-fit: cover; }
+.exp-meta { font-family: var(--mono); font-size: 11px; color: var(--text-caption); margin-bottom: 8px; letter-spacing: 0.3px; }
+.exp-badge {
+  display: inline-block; font-family: var(--mono); font-size: 9px; letter-spacing: 1px;
+  text-transform: uppercase; padding: 2px 7px; border-radius: 3px;
+  border: 1px solid rgba(196,40,58,0.3); color: var(--red);
+  background: rgba(196,40,58,0.04); margin-left: 8px; vertical-align: middle;
+}
+.divider-line { border: none; border-top: 1px solid var(--border-light); margin: 0; }
+.cert-card {
+  border: 1px solid var(--border); border-radius: 8px; padding: 24px 16px;
+  background: white; text-align: center; transition: border-color 0.2s;
+}
+.cert-card:hover { border-color: var(--red); }
+.cert-icon { font-size: 24px; margin-bottom: 10px; }
+.cert-name { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.cert-issuer { font-family: var(--mono); font-size: 10px; color: var(--text-caption); letter-spacing: 1px; text-transform: uppercase; }
+@media (max-width:900px) {
+  .pillar-grid, .card-grid, .card-grid.three { grid-template-columns: 1fr; }
+  .chapter-title { font-size: 28px; }
+  .landing-headline { font-size: 32px; }
+}
+@media (max-width:600px) {
+  .nav-btn .nav-label { display: none; }
+  .nav-btn { min-width: auto; padding: 8px 12px; }
+  #header-nav .header-link { display: none; }
+  #header-nav .header-link:last-of-type { display: flex; }
+  .photo-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<div id="header">
+  <div id="header-title" onclick="scrollToTop()">Michael <span>SOKOLOWSKI</span></div>
+  <nav id="header-nav">
+    <button class="header-link" onclick="scrollToSection('about')">About</button>
+    <button class="header-link" onclick="scrollToSection('skills')">Skills</button>
+    <button class="header-link" onclick="scrollToSection('experience')">Experience</button>
+    <button class="header-link" onclick="scrollToSection('personal')">Personal</button>
+    <button class="header-link" onclick="scrollToSection('contact')">Contact</button>
+    <button id="toc-toggle" onclick="toggleTOC()" title="Contents">☰</button>
+    <button id="search-btn" onclick="openSearch()" title="Search (⌘K)">⌕</button>
+  </nav>
+</div>
+
+<div id="toc-panel">
+  <h3>Contents</h3>
+  <div class="toc-section">
+    <div class="toc-section-title">Introduction</div>
+    <a class="toc-link" onclick="scrollToSection('landing')">Overview</a>
+  </div>
+  <div class="toc-section">
+    <div class="toc-section-title">01 · About</div>
+    <a class="toc-link" onclick="scrollToSection('about-summary')">Professional Summary</a>
+    <a class="toc-link" onclick="scrollToSection('about-identity')">Identity & Values</a>
+  </div>
+  <div class="toc-section">
+    <div class="toc-section-title">02 · Skills</div>
+    <a class="toc-link" onclick="scrollToSection('skills-leadership')">Leadership & Strategy</a>
+    <a class="toc-link" onclick="scrollToSection('skills-cloud')">Cloud & DevOps</a>
+    <a class="toc-link" onclick="scrollToSection('skills-security')">Security & Governance</a>
+    <a class="toc-link" onclick="scrollToSection('skills-dev')">Software Development</a>
+    <a class="toc-link" onclick="scrollToSection('skills-certs')">Certifications</a>
+  </div>
+  <div class="toc-section">
+    <div class="toc-section-title">03 · Experience</div>
+    <a class="toc-link" onclick="scrollToSection('experience-work')">Work History</a>
+  </div>
+  <div class="toc-section">
+    <div class="toc-section-title">04 · Personal</div>
+    <a class="toc-link" onclick="scrollToSection('woodworking')">Woodworking</a>
+    <a class="toc-link" onclick="scrollToSection('values')">What I Believe In</a>
+  </div>
+  <div class="toc-section">
+    <div class="toc-section-title">05 · Contact</div>
+    <a class="toc-link" onclick="scrollToSection('contact-links')">Get in Touch</a>
+  </div>
+</div>
+
+<div id="search-overlay" onclick="closeSearchOnOverlay(event)">
+  <div id="search-box">
+    <input id="search-input" type="text" placeholder="Search skills, experience, topics..." oninput="doSearch(this.value)" onkeydown="searchKeyNav(event)">
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<!-- LANDING -->
+<div id="landing">
+  <img src="https://mcsoko.com/assets/images/headshot.png" alt="Michael Sokolowski" class="headshot" onerror="this.style.display='none'">
+  <div class="landing-eyebrow">Principal Infrastructure Architect</div>
+  <h1 class="landing-headline">Building platforms<br>that scale. Leading<br>teams that last.</h1>
+  <p class="landing-body">Platform engineering, DevOps, and cloud computing — designed to make a tangible impact on the business and the people who build it.</p>
+  <div class="landing-ctas">
+    <button class="landing-cta primary" onclick="scrollToSection('contact-links')">Get in Touch</button>
+    <button class="landing-cta" onclick="scrollToSection('experience')">View Experience</button>
+    <button class="landing-cta" onclick="scrollToSection('skills')">Skills & Expertise</button>
+  </div>
+</div>
+
+<div class="pillar-grid">
+  <div class="pillar-card">
+    <div class="pillar-label">Platform Engineering</div>
+    <h3>Internal Developer Platforms</h3>
+    <p>Architecting IDPs that reduce cognitive load, accelerate delivery, and align engineering with business outcomes.</p>
+  </div>
+  <div class="pillar-card">
+    <div class="pillar-label">Cloud & DevOps</div>
+    <h3>AWS · Kubernetes · Terraform</h3>
+    <p>Designing resilient, cost-effective cloud infrastructure — from CI/CD pipelines to container orchestration at scale.</p>
+  </div>
+  <div class="pillar-card">
+    <div class="pillar-label">Leadership & Strategy</div>
+    <h3>People & Architecture</h3>
+    <p>Translating complex technical decisions into business value, while mentoring engineers and building high-performing teams.</p>
+  </div>
+</div>
+
+<hr class="divider-line">
+
+<!-- ABOUT -->
+<div class="chapter-divider" id="about">
+  <div class="chapter-number">01 · About</div>
+  <h2 class="chapter-title">More Than a Resume</h2>
+  <p class="chapter-subtitle">A Principal Infrastructure Architect who believes the best systems are built by people who care — about the code, the craft, and each other.</p>
+</div>
+
+<div class="subsection" id="about-summary">
+  <h3 class="subsection-title">Professional Summary</h3>
+  <p class="subsection-desc">What I bring to the table</p>
+  <div class="ed-card">
+    <p style="font-size: 15px; line-height: 1.8; color: var(--text-body);">I'm a Principal Infrastructure Architect with a strong background in platform engineering, DevOps, and cloud computing. I enjoy designing solutions that make a tangible impact on the business, whether it's leading the architecture of internal developer platforms, solving cross-functional challenges, or identifying ways to save millions in costs.</p>
+    <p style="font-size: 15px; line-height: 1.8; color: var(--text-body); margin-top: 14px;">Skilled at framing technical decisions in business terms, I ensure stakeholders see the strategic value behind each solution. I'm also passionate about mentoring, fostering cross-team collaboration, and continuously improving how we build and manage infrastructure.</p>
+  </div>
+</div>
+
+<div class="subsection" id="about-identity">
+  <h3 class="subsection-title">Identity & Values</h3>
+  <p class="subsection-desc">The things that drive me</p>
+  <div class="card-grid">
+    <div class="ed-card">
+      <h3>Husband & Father</h3>
+      <p>Family is the foundation. Being a husband and father keeps me grounded — a reminder that the best things we build are the ones that last well beyond any sprint cycle.</p>
+    </div>
+    <div class="ed-card">
+      <h3>Lifelong Learner</h3>
+      <p>I believe we're all learning together. Whether diving into a new technology or mentoring a junior engineer, sharing knowledge is how we move forward as a craft.</p>
+    </div>
+    <div class="ed-card">
+      <h3>Geek at Heart</h3>
+      <p>The love of technology runs deep — from cloud architecture to home automation. There's always a problem worth solving and a more elegant way to solve it.</p>
+    </div>
+    <div class="ed-card">
+      <h3>Woodworker</h3>
+      <p>Raw materials into something functional and beautiful. The same principles of design, precision, and patience that shape a dovetail joint apply to every architecture decision.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-line">
+
+<!-- SKILLS -->
+<div class="chapter-divider" id="skills">
+  <div class="chapter-number">02 · Skills & Expertise</div>
+  <h2 class="chapter-title">The Full Stack of Me</h2>
+  <p class="chapter-subtitle">From enterprise architecture to infrastructure-as-code — a broad toolkit built over years of hands-on work at scale.</p>
+</div>
+
+<div class="subsection" id="skills-leadership">
+  <h3 class="subsection-title">Leadership & Strategy</h3>
+  <p class="subsection-desc">Where technology meets business</p>
+  <div class="card-grid">
+    <div class="ed-card">
+      <h3>Enterprise Architecture</h3>
+      <p>Designing systems at scale with long-term maintainability in mind. Aligning technology decisions to strategic business goals and ensuring stakeholders see the value.</p>
+      <div class="tag-row">
+        <span class="tag red">Platform Engineering</span>
+        <span class="tag">Product Ownership</span>
+        <span class="tag">IT Roadmapping</span>
+      </div>
+    </div>
+    <div class="ed-card">
+      <h3>Mentorship & Collaboration</h3>
+      <p>Building teams that build great things. Fostering cross-functional alignment and growing the next generation of infrastructure engineers through direct mentorship.</p>
+      <div class="tag-row">
+        <span class="tag red">Technical Leadership</span>
+        <span class="tag">Biz Alignment</span>
+        <span class="tag">Cross-team Sync</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="subsection" id="skills-cloud">
+  <h3 class="subsection-title">Cloud & DevOps</h3>
+  <p class="subsection-desc">The infrastructure layer — click any card to expand</p>
+  <div class="card-grid">
+    <details class="ed-card">
+      <summary>
+        <h3>Cloud Platforms</h3>
+        <p style="margin-top: 4px;">AWS — primary cloud provider for infrastructure architecture and cost-optimized operations.</p>
+      </summary>
+      <div class="card-expand">
+        <ul>
+          <li>AWS Certified — deep hands-on with EC2, EKS, RDS, S3, IAM, VPC, and beyond</li>
+          <li>Cloud cost optimization — architecting for significant spend reduction</li>
+          <li>Multi-account strategy and enterprise landing zone design</li>
+        </ul>
+      </div>
+    </details>
+    <details class="ed-card">
+      <summary>
+        <h3>CI/CD & Automation</h3>
+        <p style="margin-top: 4px;">Jenkins, GitOps, Terraform — pipelines that ship with confidence, every time.</p>
+      </summary>
+      <div class="card-expand">
+        <ul>
+          <li>GitOps workflows enabling declarative, auditable infrastructure management</li>
+          <li>Jenkins pipeline architecture for enterprise-scale continuous delivery</li>
+          <li>Infrastructure-as-Code with Terraform: modules, remote state, workspace strategies</li>
+        </ul>
+      </div>
+    </details>
+    <details class="ed-card">
+      <summary>
+        <h3>Containerization & Orchestration</h3>
+        <p style="margin-top: 4px;">OpenShift, Kubernetes — running workloads at scale in production.</p>
+      </summary>
+      <div class="card-expand">
+        <ul>
+          <li>OpenShift platform engineering and full cluster lifecycle management</li>
+          <li>Kubernetes resource management, RBAC, and network policy design</li>
+          <li>Helm chart development for standardized application deployment across teams</li>
+        </ul>
+      </div>
+    </details>
+    <details class="ed-card">
+      <summary>
+        <h3>Observability</h3>
+        <p style="margin-top: 4px;">Monitoring, logging, performance — if it's running, I can see it.</p>
+      </summary>
+      <div class="card-expand">
+        <ul>
+          <li>Full-stack observability: metrics, structured logs, and distributed traces</li>
+          <li>Alerting strategies that cut noise and surface signal</li>
+          <li>Performance benchmarking and capacity planning at scale</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div class="subsection" id="skills-security">
+  <h3 class="subsection-title">Security & Governance</h3>
+  <p class="subsection-desc">Building systems you can trust</p>
+  <div class="card-grid">
+    <div class="ed-card">
+      <h3>Secrets Management</h3>
+      <p>HashiCorp Vault for dynamic secrets, PKI, and centralized credential management across cloud and on-premises environments. Zero hardcoded secrets — ever.</p>
+      <div class="tag-row">
+        <span class="tag red">HashiCorp Vault</span>
+        <span class="tag">Dynamic Secrets</span>
+        <span class="tag">PKI</span>
+      </div>
+    </div>
+    <div class="ed-card">
+      <h3>Zero Trust Architecture</h3>
+      <p>Designing network and access models that assume breach. Identity-first security with least-privilege enforcement across hybrid cloud environments.</p>
+      <div class="tag-row">
+        <span class="tag red">Zero Trust</span>
+        <span class="tag">IAM</span>
+        <span class="tag">mTLS</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="subsection" id="skills-dev">
+  <h3 class="subsection-title">Software Development</h3>
+  <p class="subsection-desc">Writing code that works with the infrastructure, not against it</p>
+  <div class="card-grid">
+    <div class="ed-card">
+      <h3>Scripting & Application Development</h3>
+      <p>Python/Django for tooling, automation, and internal platform APIs. Vue.js for lightweight developer-facing dashboards and self-service portals.</p>
+      <div class="tag-row">
+        <span class="tag red">Python</span>
+        <span class="tag">Django</span>
+        <span class="tag">Vue.js</span>
+      </div>
+    </div>
+    <div class="ed-card">
+      <h3>Distributed Systems</h3>
+      <p>Microservices built on 12-Factor principles. Async event processing with Kafka and RabbitMQ for reliable, decoupled, and resilient architectures.</p>
+      <div class="tag-row">
+        <span class="tag red">Kafka</span>
+        <span class="tag">RabbitMQ</span>
+        <span class="tag">12-Factor</span>
+        <span class="tag">Microservices</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="subsection" id="skills-certs">
+  <h3 class="subsection-title">Certifications</h3>
+  <p class="subsection-desc">Formally recognized expertise</p>
+  <div class="card-grid three">
+    <div class="cert-card">
+      <div class="cert-icon">☁</div>
+      <div class="cert-name">AWS Certified</div>
+      <div class="cert-issuer">Amazon Web Services</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⬡</div>
+      <div class="cert-name">VMware Certified</div>
+      <div class="cert-issuer">Virtualization Platform</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">◈</div>
+      <div class="cert-name">SAFe Agile Certified</div>
+      <div class="cert-issuer">Scaled Agile Framework</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-line">
+
+<!-- EXPERIENCE -->
+<div class="chapter-divider" id="experience">
+  <div class="chapter-number">03 · Experience</div>
+  <h2 class="chapter-title">Where I've Been,<br>What I've Built</h2>
+  <p class="chapter-subtitle">A career built on solving hard infrastructure problems and growing the people alongside them.</p>
+</div>
+
+<div class="subsection" id="experience-work">
+  <h3 class="subsection-title">Work History</h3>
+  <p class="subsection-desc">Update the details below with your specific companies, dates, and highlights</p>
+
+  <div class="accordion open" id="acc-1">
+    <div class="accordion-header" onclick="toggleAccordion('acc-1')">
+      <div>
+        <span style="font-family: var(--serif); font-size: 16px;">Principal Infrastructure Architect</span>
+        <span class="exp-badge">Current</span>
+      </div>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <div class="exp-meta">[Your Company] · Full-Time · [Start Year] – Present</div>
+      <p style="font-size: 14px; color: var(--text-body); line-height: 1.75; margin-bottom: 12px;">Leading the architecture of internal developer platforms and cloud infrastructure strategy. Responsible for cross-functional initiatives that drive platform adoption, reduce operational toil, and deliver significant cost savings across the organization.</p>
+      <div class="node-row">
+        <span class="node node-agent">Platform Engineering</span>
+        <span class="node node-agent">Architecture</span>
+        <span class="node node-agent">Strategy</span>
+        <span class="node node-skill">AWS</span>
+        <span class="node node-skill">Kubernetes</span>
+        <span class="node node-skill">Terraform</span>
+        <span class="node node-skill">OpenShift</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-2">
+    <div class="accordion-header" onclick="toggleAccordion('acc-2')">
+      <div><span style="font-family: var(--serif); font-size: 16px;">Senior DevOps Engineer / Infrastructure Lead</span></div>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <div class="exp-meta">[Previous Company] · Full-Time · [Year] – [Year]</div>
+      <p style="font-size: 14px; color: var(--text-body); line-height: 1.75; margin-bottom: 12px;">Led infrastructure modernization efforts including migration from legacy VM-based deployments to containerized workloads on Kubernetes. Established CI/CD standards and GitOps practices adopted across multiple engineering teams.</p>
+      <div class="node-row">
+        <span class="node node-agent">DevOps</span>
+        <span class="node node-agent">Leadership</span>
+        <span class="node node-skill">CI/CD</span>
+        <span class="node node-skill">Jenkins</span>
+        <span class="node node-skill">GitOps</span>
+        <span class="node node-skill">Docker</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-3">
+    <div class="accordion-header" onclick="toggleAccordion('acc-3')">
+      <div><span style="font-family: var(--serif); font-size: 16px;">DevOps Engineer</span></div>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <div class="exp-meta">[Previous Company] · Full-Time · [Year] – [Year]</div>
+      <p style="font-size: 14px; color: var(--text-body); line-height: 1.75; margin-bottom: 12px;">Hands-on infrastructure engineering — building and operating cloud environments, automating deployment pipelines, and implementing observability solutions for production systems serving real customers.</p>
+      <div class="node-row">
+        <span class="node node-agent">Cloud</span>
+        <span class="node node-skill">Infrastructure</span>
+        <span class="node node-skill">Automation</span>
+        <span class="node node-skill">Python</span>
+        <span class="node node-skill">Monitoring</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-line">
+
+<!-- PERSONAL -->
+<div class="chapter-divider" id="personal">
+  <div class="chapter-number">04 · Personal</div>
+  <h2 class="chapter-title">Beyond the Code</h2>
+  <p class="chapter-subtitle">The things that make me who I am when I'm not staring at a terminal.</p>
+</div>
+
+<div class="subsection" id="woodworking">
+  <h3 class="subsection-title">Woodworking</h3>
+  <p class="subsection-desc">From raw materials to finished craft</p>
+  <div class="ed-card" style="margin-bottom: 20px;">
+    <p style="font-size: 15px; line-height: 1.8; color: var(--text-body);">I've developed a real passion for woodworking over the years, taking on projects that range from custom furniture to small, intricate pieces like jewelry boxes. There's something incredibly rewarding about starting with raw materials and ending with something both functional and beautiful — it's my creative outlet and a way to unwind.</p>
+    <p style="font-size: 15px; line-height: 1.8; color: var(--text-body); margin-top: 14px;">The parallels to software architecture are impossible to ignore: both require patience, precision, planning for what you can't see yet, and the humility to sand down what didn't come out quite right the first time.</p>
+  </div>
+  <div class="photo-grid">
+    <img src="https://mcsoko.com/assets/images/wood1.png" alt="Woodworking project" onerror="this.style.display='none'">
+    <img src="https://mcsoko.com/assets/images/wood2.jpeg" alt="Woodworking project" onerror="this.style.display='none'">
+  </div>
+</div>
+
+<div class="subsection" id="values">
+  <h3 class="subsection-title">What I Believe In</h3>
+  <p class="subsection-desc">The values I carry into work and life</p>
+  <div class="card-grid">
+    <div class="phase-box">
+      <div class="phase-label">Family</div>
+      <div class="phase-title">Built to Last</div>
+      <p class="step-note">Being a husband and father keeps me grounded and gives me perspective. Like the best infrastructure, family gives you the stability to take on hard problems with confidence.</p>
+    </div>
+    <div class="phase-box">
+      <div class="phase-label">Mentorship</div>
+      <div class="phase-title">We Learn Together</div>
+      <p class="step-note">I believe that sharing what we know and pushing each other forward is how both people and platforms grow. Mentorship isn't a program — it's a mindset and a daily practice.</p>
+    </div>
+    <div class="phase-box">
+      <div class="phase-label">Craft</div>
+      <div class="phase-title">Do It Right</div>
+      <p class="step-note">Whether in code or woodworking, I believe in taking the time to do it right. Shortcuts compound. Good foundations — in systems and in relationships — pay dividends for years.</p>
+    </div>
+    <div class="phase-box">
+      <div class="phase-label">Curiosity</div>
+      <div class="phase-title">Always Exploring</div>
+      <p class="step-note">There's always something new to learn, a better tool to understand, or a smarter approach to discover. Staying curious is what keeps this work interesting after all these years.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-line">
+
+<!-- CONTACT -->
+<div class="chapter-divider" id="contact">
+  <div class="chapter-number">05 · Contact</div>
+  <h2 class="chapter-title">Let's Talk</h2>
+  <p class="chapter-subtitle">Whether it's a collaboration, a conversation about infrastructure architecture, or just saying hello — I'm always open to a good discussion.</p>
+</div>
+
+<div class="subsection" id="contact-links">
+  <h3 class="subsection-title">Get in Touch</h3>
+  <p class="subsection-desc">Find me here</p>
+  <div class="contact-row">
+    <a href="https://mcsoko.com" class="contact-card">
+      <div class="contact-icon">⊕</div>
+      <div>
+        <div class="contact-label">Website</div>
+        <div class="contact-value">mcsoko.com</div>
+      </div>
+    </a>
+    <a href="https://linkedin.com/in/mcsoko" class="contact-card" target="_blank">
+      <div class="contact-icon">in</div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">linkedin.com/in/mcsoko</div>
+      </div>
+    </a>
+    <a href="https://github.com/mcsoko" class="contact-card" target="_blank">
+      <div class="contact-icon" style="font-size: 14px;">git</div>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-value">github.com/mcsoko</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- NAV BAR -->
+<div id="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn prev disabled" id="nav-prev" onclick="navChapter(-1)">
+      <span class="nav-arrow">←</span>
+      <span class="nav-label" id="nav-prev-label">Previous</span>
+    </button>
+    <div class="nav-center">
+      <div class="nav-chapter-label" id="nav-chapter-label">Overview</div>
+      <div class="nav-dots" id="nav-dots"></div>
+    </div>
+    <button class="nav-btn next" id="nav-next" onclick="navChapter(1)">
+      <span class="nav-label" id="nav-next-label">About</span>
+      <span class="nav-arrow">→</span>
+    </button>
+  </div>
+</div>
+
+<script>
+const chapters = [
+  { id: 'landing', label: 'Overview' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'personal', label: 'Personal' },
+  { id: 'contact', label: 'Contact' }
+];
+let currentChapter = 0;
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progress-bar').style.width = (scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0) + '%';
+  updateActiveChapter();
+  updateHeaderLinks();
+});
+
+function updateActiveChapter() {
+  let active = 0;
+  chapters.forEach((ch, i) => {
+    const el = document.getElementById(ch.id);
+    if (el && el.getBoundingClientRect().top <= 120) active = i;
+  });
+  if (active !== currentChapter) { currentChapter = active; updateNavBar(); }
+}
+
+function updateHeaderLinks() {
+  const sectionIds = ['about', 'skills', 'experience', 'personal', 'contact'];
+  let activeId = '';
+  sectionIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 120) activeId = id;
+  });
+  document.querySelectorAll('.header-link').forEach(link => {
+    const m = (link.getAttribute('onclick') || '').match(/'([^']+)'/);
+    link.classList.toggle('active', m && m[1] === activeId);
+  });
+  document.querySelectorAll('.toc-link').forEach(link => {
+    const m = (link.getAttribute('onclick') || '').match(/'([^']+)'/);
+    link.classList.toggle('active', m && m[1] === activeId);
+  });
+}
+
+function buildNavDots() {
+  const dots = document.getElementById('nav-dots');
+  chapters.forEach((ch, i) => {
+    const d = document.createElement('button');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => scrollToSection(ch.id);
+    d.title = ch.label;
+    dots.appendChild(d);
+  });
+}
+
+function updateNavBar() {
+  document.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === currentChapter));
+  document.getElementById('nav-chapter-label').textContent = chapters[currentChapter].label;
+  const prev = document.getElementById('nav-prev');
+  const next = document.getElementById('nav-next');
+  prev.classList.toggle('disabled', currentChapter === 0);
+  next.classList.toggle('disabled', currentChapter === chapters.length - 1);
+  if (currentChapter > 0) document.getElementById('nav-prev-label').textContent = chapters[currentChapter - 1].label;
+  if (currentChapter < chapters.length - 1) document.getElementById('nav-next-label').textContent = chapters[currentChapter + 1].label;
+}
+
+function navChapter(dir) {
+  const idx = Math.max(0, Math.min(chapters.length - 1, currentChapter + dir));
+  scrollToSection(chapters[idx].id);
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    const top = el.getBoundingClientRect().top + window.scrollY - (id === 'landing' ? 0 : 60);
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+  closeTOC();
+}
+
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function toggleTOC() { document.getElementById('toc-panel').classList.toggle('open'); }
+function closeTOC() { document.getElementById('toc-panel').classList.remove('open'); }
+function toggleAccordion(id) { document.getElementById(id).classList.toggle('open'); }
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.subsection').forEach(el => observer.observe(el));
+
+const searchItems = [
+  { name: 'Platform Engineering', type: 'skill', desc: 'Internal developer platform architecture', id: 'skills-leadership' },
+  { name: 'AWS · Cloud Platforms', type: 'skill', desc: 'Amazon Web Services expertise', id: 'skills-cloud' },
+  { name: 'Kubernetes / OpenShift', type: 'skill', desc: 'Container orchestration at scale', id: 'skills-cloud' },
+  { name: 'Terraform · IaC', type: 'skill', desc: 'Infrastructure-as-Code', id: 'skills-cloud' },
+  { name: 'CI/CD · Jenkins · GitOps', type: 'skill', desc: 'Delivery pipelines', id: 'skills-cloud' },
+  { name: 'Observability', type: 'skill', desc: 'Monitoring, logging, performance', id: 'skills-cloud' },
+  { name: 'HashiCorp Vault', type: 'skill', desc: 'Secrets management', id: 'skills-security' },
+  { name: 'Zero Trust Architecture', type: 'skill', desc: 'Identity-first security', id: 'skills-security' },
+  { name: 'Python / Django', type: 'skill', desc: 'Backend development & tooling', id: 'skills-dev' },
+  { name: 'Vue.js', type: 'skill', desc: 'Frontend development', id: 'skills-dev' },
+  { name: 'Kafka / RabbitMQ', type: 'skill', desc: 'Distributed message queuing', id: 'skills-dev' },
+  { name: 'AWS Certified', type: 'cert', desc: 'Amazon Web Services certification', id: 'skills-certs' },
+  { name: 'VMware Certified', type: 'cert', desc: 'Virtualization certification', id: 'skills-certs' },
+  { name: 'SAFe Agile Certified', type: 'cert', desc: 'Scaled Agile Framework', id: 'skills-certs' },
+  { name: 'Professional Summary', type: 'section', desc: 'About Michael Sokolowski', id: 'about-summary' },
+  { name: 'Identity & Values', type: 'section', desc: 'What drives me', id: 'about-identity' },
+  { name: 'Woodworking', type: 'personal', desc: 'Creative craft and outlet', id: 'woodworking' },
+  { name: 'Work History', type: 'section', desc: 'Career experience', id: 'experience-work' },
+  { name: 'Contact', type: 'section', desc: 'Get in touch', id: 'contact-links' },
+];
+
+const typeColors = {
+  skill: { color: '#1A6B7A', bg: 'rgba(26,107,122,0.08)' },
+  cert: { color: '#6B3FA0', bg: 'rgba(107,63,160,0.08)' },
+  section: { color: '#C4283A', bg: 'rgba(196,40,58,0.08)' },
+  personal: { color: '#B87333', bg: 'rgba(184,115,51,0.08)' }
+};
+
+let searchSelected = -1;
+
+function openSearch() {
+  document.getElementById('search-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('search-input').focus(), 50);
+  doSearch('');
+}
+function closeSearch() {
+  document.getElementById('search-overlay').classList.remove('open');
+  document.getElementById('search-input').value = '';
+  searchSelected = -1;
+}
+function closeSearchOnOverlay(e) { if (e.target === document.getElementById('search-overlay')) closeSearch(); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSearch();
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+});
+
+function doSearch(q) {
+  const results = document.getElementById('search-results');
+  const filtered = q.trim() === '' ? searchItems : searchItems.filter(i =>
+    i.name.toLowerCase().includes(q.toLowerCase()) || i.desc.toLowerCase().includes(q.toLowerCase())
+  );
+  if (filtered.length === 0) { results.innerHTML = '<div class="search-empty">No results found</div>'; return; }
+  results.innerHTML = filtered.map((item, i) => {
+    const c = typeColors[item.type] || typeColors.section;
+    return `<div class="search-result" onclick="goToResult('${item.id}')" data-idx="${i}">
+      <div class="sr-type" style="color:${c.color};border-color:${c.color};background:${c.bg}">${item.type}</div>
+      <div><div class="sr-name">${item.name}</div><div class="sr-desc">${item.desc}</div></div>
+    </div>`;
+  }).join('');
+  searchSelected = -1;
+}
+
+function goToResult(id) { closeSearch(); setTimeout(() => scrollToSection(id), 150); }
+
+function searchKeyNav(e) {
+  const items = document.querySelectorAll('.search-result');
+  if (e.key === 'ArrowDown') searchSelected = Math.min(searchSelected + 1, items.length - 1);
+  if (e.key === 'ArrowUp') searchSelected = Math.max(searchSelected - 1, 0);
+  if (e.key === 'Enter' && searchSelected >= 0) items[searchSelected].click();
+  items.forEach((el, i) => el.classList.toggle('selected', i === searchSelected));
+  if (items[searchSelected]) items[searchSelected].scrollIntoView({ block: 'nearest' });
+}
+
+buildNavDots();
+updateNavBar();
+</script>
+</body>
+</html>
