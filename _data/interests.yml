@@ -3,18 +3,14 @@ heading: Family, the workshop and building things that last
 
 body:
   - >-
-    Family is a big part of my life. Being a husband and father keeps
-    me grounded and gives me perspective, and it's the same lesson I bring to
+    Family is a big part of my life. Being a husband and father keeps me
+    grounded and gives me perspective, and it's the same lesson I bring to
     my work: what matters is building things that last.
   - >-
-    When I'm not deep in infrastructure, you'll usually find me in the
-    workshop. Woodworking is my creative outlet, from custom furniture to
-    small, intricate pieces like jewelry stands. There's something rewarding
-    about starting with raw material and ending with something both
-    functional and beautiful.
-  - >-
-    I'm also a big believer in mentorship and continuous learning, whether
-    I'm helping others grow or diving into something new myself.
+    When I'm not working, you'll usually find me in the workshop. Woodworking
+    is my creative outlet, from custom furniture to small, detailed pieces
+    like the jewelry stand below. I love starting with raw wood and ending
+    with something both useful and beautiful.
 
 # Family and workshop photographs. `feature: true` spans the full width. Optimized derivatives live in assets/img/.
 # Set `enabled: false` (or empty the list) to hide the gallery.

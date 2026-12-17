@@ -1,37 +1,33 @@
 # ---------------------------------------------------------------------------
-# Professional experience timeline.
-#
-# Kept deliberately short — the downloadable résumé carries the full history.
-# `role_note` is for qualifying language (e.g. not implying a title was held
-# for an entire tenure).
+# Work history, kept short and in plain language. Detailed results,
+# figures and certifications live on LinkedIn, not here.
+# `role_note` is an optional one-line note under the company name.
 # ---------------------------------------------------------------------------
 - company: HashiCorp, an IBM company
-  role: Senior Solutions Engineer — Strategic Accounts
+  role: Senior Solutions Engineer, Strategic Accounts
   period: "2025 – Present"
   current: true
   summary: >-
-    Lead technical sales engagements with large strategic enterprise customers
-    across the Chicago region, with a focus on infrastructure automation,
-    security and cloud adoption.
-  points:
-    - Discovery and technical strategy
-    - Technical evaluations and validation
-    - Solution architecture
-    - Adoption and expansion
+    The technical expert on the sales team for large companies across the
+    Chicago region. I help them understand HashiCorp's software for
+    automating and securing their systems, try it out and put it to work.
 
 - company: UScellular
   role: Principal Infrastructure Architect
-  period: "20+ years"
+  period: "2004 – 2025"
+  current: false
   role_note: >-
-    Progressive enterprise technology experience over more than two decades,
-    culminating in a principal-level architecture role.
+    Started in desktop support and grew through server administration,
+    engineering and architecture over 21 years.
+  summary: >-
+    Designed the systems behind a large wireless carrier, built a team that
+    made new technology easier for its developers to use and helped the
+    company move to the cloud.
+
+- company: Safe Harbor Computers
+  role: Solutions Engineer
+  period: "2001 – 2004"
   current: false
   summary: >-
-    Enterprise infrastructure architecture, cloud platforms, developer
-    experience, automation, API management and technology modernization —
-    the customer side of enterprise IT, at scale.
-  points:
-    - Enterprise and infrastructure architecture
-    - Internal developer platforms
-    - API management and integration
-    - Cloud and automation modernization
+    Helped customers choose the right technology and showed them how to use
+    it. My first taste of the work I do today.

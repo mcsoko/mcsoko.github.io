@@ -1,37 +1,36 @@
-# Areas of expertise. Each entry renders as a card.
-# `icon` is any name defined in _includes/icon.html.
-- title: Strategic Technical Sales
+# "What I do" cards. Plain language on purpose: anyone should be able to
+# follow it. `icon` is any name defined in _includes/icon.html.
+- title: Listen first
   icon: target
   description: >-
-    Enterprise discovery, technical strategy, solution evaluations, executive
-    engagement, adoption and expansion.
+    Learn what a company is trying to accomplish, what's getting in the way
+    and where technology can actually help.
 
-- title: Security & Identity
+- title: Design the plan
+  icon: compass
+  description: >-
+    Map out how a new system fits with everything the company already has,
+    so the pieces work together.
+
+- title: Prove it works
+  icon: circle-check
+  description: >-
+    Run hands-on demos and trials so teams can see a solution working in
+    their own world before they commit.
+
+- title: Keep things secure
   icon: shield-check
   description: >-
-    Secrets management, non-human identity, workload authentication,
-    encryption, zero trust and security automation.
+    Protect the digital keys and passwords that computer systems use to talk
+    to each other, a gap many companies overlook.
 
-- title: Cloud & Infrastructure
+- title: Automate the busywork
   icon: cloud-cog
   description: >-
-    Infrastructure as code, hybrid cloud architecture, governance,
-    provisioning and infrastructure lifecycle management.
+    Replace slow, manual setup with automation, so work that used to take
+    days takes minutes.
 
-- title: API Management
-  icon: waypoints
-  description: >-
-    Enterprise API gateways, API security, integration architecture and
-    developer enablement.
-
-- title: Platform Engineering
-  icon: layers
-  description: >-
-    Internal developer platforms, Kubernetes, CI/CD, infrastructure automation
-    and developer experience.
-
-- title: AI & Emerging Technology
+- title: Explore what's next
   icon: sparkles
   description: >-
-    Agentic workflows, Model Context Protocol (MCP), AI integration and
-    infrastructure automation.
+    Experiment with AI tools that can safely take on routine technology work.

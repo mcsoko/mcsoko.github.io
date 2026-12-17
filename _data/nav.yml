@@ -3,10 +3,10 @@
 # filtered out automatically in _includes/nav.html.
 - label: About
   section: about
+- label: What I do
+  section: expertise
 - label: Experience
   section: experience
-- label: Expertise
-  section: expertise
 - label: Projects
   section: projects
 - label: Family

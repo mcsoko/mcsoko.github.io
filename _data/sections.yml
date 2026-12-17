@@ -1,41 +1,34 @@
 # Headings and standing copy for the narrative sections.
 about:
-  kicker: Introduction
-  heading: The architect behind the SE
+  heading: A little about me
   body:
     - >-
-      I'm a Senior Solutions Engineer with more than 20 years of experience
-      in enterprise technology.
+      I help large companies figure out which technology to use, how to set
+      it up and how to make it work for the people who rely on it. My focus is
+      the behind-the-scenes systems that keep a business running: its
+      servers, its cloud and the security that protects them.
     - >-
-      I spent most of my career on the customer side of enterprise IT,
-      ultimately as a Principal Infrastructure Architect. That experience
-      shapes how I work with customers today. I understand what goes into
-      evaluating, purchasing and adopting technology in a large organization,
-      and what it takes to get something running in production.
+      I spent more than 20 years as the customer. I started on the help desk
+      and worked my way up to leading infrastructure architecture at a large
+      wireless carrier, so I know what it's like to be the one buying,
+      building and living with the technology.
     - >-
-      Today, I lead the technical side of strategic enterprise sales
-      engagements, helping organizations navigate complex architectural
-      decisions, evaluate technology and drive adoption.
+      Today I'm a Senior Solutions Engineer at HashiCorp, an IBM company.
+      I'm the technical partner on the sales team, working with some of its
+      largest customers to understand what they need and help them succeed.
     - >-
-      I'm particularly interested in enterprise security, infrastructure
-      automation, API management, developer platforms and the opportunities
-      emerging around AI.
-    - >-
-      Outside of work, I'm a husband, father and woodworker based in the
-      Chicago area.
+      Outside of work, I'm a husband, father and woodworker based in Madison,
+      Wisconsin.
 
 expertise:
-  kicker: What I do
-  heading: Areas of expertise
+  heading: What I do
   intro: >-
-    Six areas where I spend most of my time, shaped by two decades of building
-    and running enterprise technology before selling it.
+    Most of my work comes down to a few things.
 
 experience:
-  kicker: Career
-  heading: Professional experience
+  heading: Where I've worked
   intro: >-
-    A short version. The full employment history lives in the résumé.
+    The short version. My full work history is on LinkedIn.
 
 projects:
   kicker: Build log
@@ -44,9 +37,7 @@ projects:
     Independent work built on public technologies and synthetic data.
 
 contact:
-  kicker: Contact
   heading: Let's connect.
   body: >-
-    I'm always interested in connecting with people who are passionate about
-    enterprise technology, solving complex problems and building better
-    solutions.
+    Whether it's about work, technology or woodworking, I'm always happy to
+    talk. LinkedIn is the best place to see my full background.

@@ -61,9 +61,9 @@ gem "github-pages", group: :jekyll_plugins
 | --- | --- |
 | `_data/profile.yml` | Name, professional label, hero copy, location, photo, **résumé availability** |
 | `_data/sections.yml` | Headings, kickers and standing copy for each section |
-| `_data/expertise.yml` | The six expertise cards |
-| `_data/highlights.yml` | Career highlight items |
-| `_data/stats.yml` | The numeric statistics strip (see below) |
+| `_data/expertise.yml` | The "What I do" cards |
+| `_data/highlights.yml` | Career highlight items (section not currently on the page; re-add `sections/highlights.html` to `index.html` to show it) |
+| `_data/stats.yml` | The numeric statistics strip, shown inside the highlights section (see below) |
 | `_data/experience.yml` | Career timeline |
 | `_data/projects.yml` | Technical projects (see below) |
 | `_data/interests.yml` | "Beyond technology" copy and workshop photos |

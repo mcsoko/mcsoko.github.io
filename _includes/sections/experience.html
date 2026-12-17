@@ -1,9 +1,8 @@
 {%- assign s = site.data.sections.experience -%}
 {%- assign p = site.data.profile -%}
-<section class="l-section l-section--alt" id="experience">
+<section class="l-section" id="experience">
   <div class="l-container">
-    {%- if p.resume.available %}{% assign exp_intro = s.intro %}{% else %}{% assign exp_intro = nil %}{% endif %}
-    {% include section-head.html heading=s.heading intro=exp_intro %}
+    {% include section-head.html heading=s.heading intro=s.intro %}
 
     <ol class="c-timeline" role="list">
       {%- for job in site.data.experience %}

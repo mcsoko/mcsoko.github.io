@@ -14,21 +14,16 @@ label: Senior Solutions Engineer
 subhead: Senior Solutions Engineer at HashiCorp, an IBM company
 
 # The one-line value proposition.
-value_proposition: Bridging enterprise technology and business outcomes.
+value_proposition: I help large companies make sense of complex technology.
 
 # Hero supporting copy. Each list item renders as its own paragraph.
 intro:
   - >-
-    More than 20 years of enterprise technology experience, spanning
-    infrastructure architecture, security, platform engineering and strategic
-    technical sales.
-  - >-
-    Before moving into technical sales I spent years as the customer, most
-    recently as a Principal Infrastructure Architect, so I bring a buyer's
-    perspective to helping large enterprises evaluate, adopt and realize value
-    from complex technology.
+    For more than 20 years I've worked on the systems that keep big
+    organizations running: first building and running them, and now helping
+    other companies choose the right tools and put them to work.
 
-location: Chicago, Illinois
+location: Madison, Wisconsin
 
 # --- Profile photograph -----------------------------------------------------
 # Optimized derivatives live in assets/img/. Originals are kept in
