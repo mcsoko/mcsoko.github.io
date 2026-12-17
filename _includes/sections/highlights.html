@@ -1,0 +1,33 @@
+{%- assign h = site.data.highlights -%}
+{%- assign stats = site.data.stats -%}
+{%- assign enabled_stats = stats.items | where: "enabled", true -%}
+{%- assign min_stats = stats.min_to_show | default: 3 -%}
+
+<section class="l-section l-section--alt" id="highlights">
+  <div class="l-container">
+    {% include section-head.html heading=h.heading intro=h.intro %}
+
+    {%- if enabled_stats.size >= min_stats %}
+    <ul class="c-stats" role="list" data-reveal>
+      {%- for stat in enabled_stats %}
+      <li class="c-stats__item">
+        <span class="c-stats__value">{{ stat.value }}</span>
+        <span class="c-stats__label">{{ stat.label | smartify }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    <ul class="c-grid c-grid--highlights" role="list">
+      {%- for item in h.items %}
+      <li class="c-highlight" data-reveal>
+        <span class="c-highlight__icon" aria-hidden="true">{% include icon.html name=item.icon size=18 %}</span>
+        <div class="c-highlight__body">
+          <h3 class="c-highlight__title">{{ item.title | smartify }}</h3>
+          <p class="c-highlight__text">{{ item.description | strip_newlines | strip | smartify }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

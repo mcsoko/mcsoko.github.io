@@ -1,0 +1,39 @@
+{%- comment -%}
+  Responsive <picture> with WebP + JPEG fallback.
+
+  Required: basename, widths (array), alt, width, height
+  Optional: sizes, class, loading ("lazy"|"eager"), fetchpriority, decoding
+
+  Expects assets/img/{basename}-{width}.webp and .jpg to exist.
+  See README.md for the regeneration commands.
+{%- endcomment -%}
+{%- assign dir = '/assets/img/' -%}
+{%- assign webp_set = "" -%}
+{%- assign jpg_set = "" -%}
+{%- for w in include.widths -%}
+  {%- capture base -%}{{ dir }}{{ include.basename }}-{{ w }}{%- endcapture -%}
+  {%- capture wentry -%}{{ base | append: '.webp' | relative_url }} {{ w }}w{%- endcapture -%}
+  {%- capture jentry -%}{{ base | append: '.jpg' | relative_url }} {{ w }}w{%- endcapture -%}
+  {%- if forloop.first -%}
+    {%- assign webp_set = wentry -%}
+    {%- assign jpg_set = jentry -%}
+  {%- else -%}
+    {%- assign webp_set = webp_set | append: ', ' | append: wentry -%}
+    {%- assign jpg_set = jpg_set | append: ', ' | append: jentry -%}
+  {%- endif -%}
+  {%- assign largest = w -%}
+{%- endfor -%}
+<picture>
+  <source type="image/webp" srcset="{{ webp_set }}"{% if include.sizes %} sizes="{{ include.sizes }}"{% endif %}>
+  <img
+    src="{{ dir | append: include.basename | append: '-' | append: largest | append: '.jpg' | relative_url }}"
+    srcset="{{ jpg_set }}"
+    {% if include.sizes %}sizes="{{ include.sizes }}"{% endif %}
+    width="{{ include.width }}"
+    height="{{ include.height }}"
+    alt="{{ include.alt | strip_newlines | strip | escape }}"
+    loading="{{ include.loading | default: 'lazy' }}"
+    decoding="{{ include.decoding | default: 'async' }}"
+    {% if include.fetchpriority %}fetchpriority="{{ include.fetchpriority }}"{% endif %}
+    {% if include.class %}class="{{ include.class }}"{% endif %}>
+</picture>

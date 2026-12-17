@@ -1,0 +1,48 @@
+# "Beyond technology" section.
+heading: Family, the workshop and building things that last
+
+body:
+  - >-
+    Family is a big part of my life. Being a husband and father keeps
+    me grounded and gives me perspective, and it's the same lesson I bring to
+    my work: what matters is building things that last.
+  - >-
+    When I'm not deep in infrastructure, you'll usually find me in the
+    workshop. Woodworking is my creative outlet, from custom furniture to
+    small, intricate pieces like jewelry stands. There's something rewarding
+    about starting with raw material and ending with something both
+    functional and beautiful.
+  - >-
+    I'm also a big believer in mentorship and continuous learning, whether
+    I'm helping others grow or diving into something new myself.
+
+# Family and workshop photographs. `feature: true` spans the full width. Optimized derivatives live in assets/img/.
+# Set `enabled: false` (or empty the list) to hide the gallery.
+gallery:
+  enabled: true
+  photos:
+    - basename: family
+      feature: true          # spans the full gallery width
+      widths: [600, 1200]
+      width: 1200
+      height: 1200
+      alt: >-
+        Michael standing outdoors with his family, holding one of his young
+        children, in a black-and-white portrait.
+      caption: My family
+    - basename: wood-jewelry-stand
+      widths: [600, 1200]
+      width: 1200
+      height: 1314
+      alt: >-
+        A hardwood jewelry stand with three brass rails and a shallow tray,
+        built in my workshop.
+      caption: Jewelry stand — maple and brass
+    - basename: wood-wine-holder
+      widths: [600, 1200]
+      width: 1200
+      height: 900
+      alt: >-
+        A balancing wine bottle holder cut from a single piece of striped
+        hardwood, holding a bottle at an angle.
+      caption: Balancing bottle holder — laminated hardwood

@@ -1,0 +1,119 @@
+{%- assign p = site.data.profile -%}
+{%- if page.title and page.url != "/" -%}
+  {%- assign page_title = page.title | append: " — " | append: p.name -%}
+{%- else -%}
+  {%- assign page_title = p.name | append: " | " | append: p.label -%}
+{%- endif -%}
+{%- assign page_desc = page.description | default: site.description | strip_newlines | strip -%}
+{%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
+{%- assign og_image = site.og_image | absolute_url -%}
+{%- assign asset_v = site.time | date: "%Y%m%d%H%M" -%}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B101A">
+
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_desc | escape }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="author" content="{{ p.name }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+{%- comment -%} Open Graph / LinkedIn {%- endcomment -%}
+<meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ p.name }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_desc | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:secure_url" content="{{ og_image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="{{ site.og_image_width }}">
+<meta property="og:image:height" content="{{ site.og_image_height }}">
+<meta property="og:image:alt" content="{{ site.og_image_alt | strip_newlines | strip | escape }}">
+{%- if page.url == '/' %}
+<meta property="profile:first_name" content="Michael">
+<meta property="profile:last_name" content="Sokolowski">
+{%- endif %}
+
+{%- comment -%} Twitter / X card {%- endcomment -%}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_desc | escape }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<meta name="twitter:image:alt" content="{{ site.og_image_alt | strip_newlines | strip | escape }}">
+
+{%- comment -%} Icons {%- endcomment -%}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/assets/img/icons/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/img/icons/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+
+{%- comment -%} Self-hosted Inter — no third-party font requests {%- endcomment -%}
+<link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ asset_v }}">
+{%- if page.url == '/' %}
+<link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | relative_url }}">
+{%- endif %}
+
+{%- if page.url == '/' %}
+{%- assign same_as_str = "" -%}
+{%- for s in site.data.social -%}
+  {%- if s.enabled and s.id != 'email' -%}
+    {%- assign same_as_str = same_as_str | append: s.url | append: "|" -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign same_as = same_as_str | split: "|" -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": "{{ p.name }}",
+      "givenName": "Michael",
+      "familyName": "Sokolowski",
+      "jobTitle": "{{ p.label }}",
+      "description": {{ page_desc | jsonify }},
+      "url": "{{ site.url }}/",
+      "image": "{{ og_image }}",
+      "sameAs": {{ same_as | jsonify }},
+      "worksFor": { "@type": "Organization", "name": "HashiCorp, an IBM company" },
+      "knowsAbout": [
+        "Enterprise security",
+        "Secrets management",
+        "Cloud infrastructure",
+        "Infrastructure as code",
+        "API management",
+        "Platform engineering",
+        "Solutions engineering",
+        "Enterprise architecture"
+      ],
+      "address": { "@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL", "addressCountry": "US" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": "{{ p.name }}",
+      "description": {{ page_desc | jsonify }},
+      "inLanguage": "en-US",
+      "publisher": { "@id": "{{ site.url }}/#person" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "{{ site.url }}/#webpage",
+      "url": "{{ site.url }}/",
+      "name": {{ page_title | jsonify }},
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "about": { "@id": "{{ site.url }}/#person" },
+      "primaryImageOfPage": "{{ og_image }}"
+    }
+  ]
+}
+</script>
+{%- endif %}

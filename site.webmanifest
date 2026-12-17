@@ -1,0 +1,19 @@
+---
+layout: null
+sitemap: false
+---
+{
+  "name": "Michael Sokolowski — Senior Solutions Engineer",
+  "short_name": "MCSOKO",
+  "description": {{ site.description | strip_newlines | strip | jsonify }},
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B101A",
+  "theme_color": "#0B101A",
+  "icons": [
+    { "src": "/assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

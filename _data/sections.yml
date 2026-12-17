@@ -1,0 +1,52 @@
+# Headings and standing copy for the narrative sections.
+about:
+  kicker: Introduction
+  heading: The architect behind the SE
+  body:
+    - >-
+      I'm a Senior Solutions Engineer with more than 20 years of experience
+      in enterprise technology.
+    - >-
+      I spent most of my career on the customer side of enterprise IT,
+      ultimately as a Principal Infrastructure Architect. That experience
+      shapes how I work with customers today. I understand what goes into
+      evaluating, purchasing and adopting technology in a large organization,
+      and what it takes to get something running in production.
+    - >-
+      Today, I lead the technical side of strategic enterprise sales
+      engagements, helping organizations navigate complex architectural
+      decisions, evaluate technology and drive adoption.
+    - >-
+      I'm particularly interested in enterprise security, infrastructure
+      automation, API management, developer platforms and the opportunities
+      emerging around AI.
+    - >-
+      Outside of work, I'm a husband, father and woodworker based in the
+      Chicago area.
+
+expertise:
+  kicker: What I do
+  heading: Areas of expertise
+  intro: >-
+    Six areas where I spend most of my time, shaped by two decades of building
+    and running enterprise technology before selling it.
+
+experience:
+  kicker: Career
+  heading: Professional experience
+  intro: >-
+    A short version. The full employment history lives in the résumé.
+
+projects:
+  kicker: Build log
+  heading: Technical projects
+  intro: >-
+    Independent work built on public technologies and synthetic data.
+
+contact:
+  kicker: Contact
+  heading: Let's connect.
+  body: >-
+    I'm always interested in connecting with people who are passionate about
+    enterprise technology, solving complex problems and building better
+    solutions.

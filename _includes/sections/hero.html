@@ -1,0 +1,64 @@
+{%- assign p = site.data.profile -%}
+{%- assign li = site.data.social | where: "id", "linkedin" | first -%}
+
+<section class="c-hero" id="top">
+  <div class="c-starfield" aria-hidden="true">
+    <div class="c-starfield__layer c-starfield__layer--far"></div>
+    <div class="c-starfield__layer c-starfield__layer--near"></div>
+    <div class="c-starfield__glow"></div>
+    <div class="c-starfield__grid"></div>
+  </div>
+
+  <div class="l-container c-hero__inner">
+    <div class="c-hero__content">
+      <h1 class="c-hero__name">{{ p.name }}</h1>
+      <p class="c-hero__subhead">{{ p.subhead | smartify }}</p>
+
+      <p class="c-hero__value">{{ p.value_proposition | smartify }}</p>
+
+      <div class="c-hero__intro">
+        {%- for para in p.intro %}
+        <p>{{ para | strip_newlines | strip | smartify }}</p>
+        {%- endfor %}
+      </div>
+
+      <div class="c-hero__actions">
+        {%- if p.resume.available %}
+        <a class="c-btn c-btn--primary" href="{{ p.resume.path | relative_url }}">
+          {% include icon.html name="arrow-down-to-line" size=18 %}
+          <span>{{ p.resume.label }}</span>
+        </a>
+        {%- endif %}
+        {%- if li and li.enabled %}
+        <a class="c-btn {% if p.resume.available %}c-btn--ghost{% else %}c-btn--primary{% endif %}" href="{{ li.url }}" target="_blank" rel="noopener me">
+          {% include icon.html name="linkedin" size=18 %}
+          <span>Connect on LinkedIn</span>
+        </a>
+        {%- endif %}
+      </div>
+    </div>
+
+    {%- if p.photo.enabled %}
+    <div class="c-hero__portrait">
+      <div class="c-portrait">
+        <div class="c-portrait__frame">
+          {% include picture.html
+             basename=p.photo.basename
+             widths=p.photo.widths
+             width=p.photo.width
+             height=p.photo.height
+             alt=p.photo.alt
+             sizes="(max-width: 700px) 220px, (max-width: 1100px) 300px, 380px"
+             loading="eager"
+             fetchpriority="high"
+             decoding="sync"
+             class="c-portrait__img" %}
+        </div>
+        {%- if p.location %}
+        <p class="c-portrait__caption">{{ p.location }}</p>
+        {%- endif %}
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+# Primary navigation. `section` must match the id of a <section> on the
+# homepage. Links whose section is conditionally hidden (e.g. projects) are
+# filtered out automatically in _includes/nav.html.
+- label: About
+  section: about
+- label: Experience
+  section: experience
+- label: Expertise
+  section: expertise
+- label: Projects
+  section: projects
+- label: Family
+  section: interests
+- label: Contact
+  section: contact

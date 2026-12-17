@@ -1,0 +1,38 @@
+{%- assign i = site.data.interests -%}
+<section class="l-section" id="interests">
+  <div class="l-container">
+    <div class="c-interests">
+      <div class="c-interests__content">
+        {% include section-head.html heading=i.heading %}
+        <div class="c-prose" data-reveal>
+          {%- for para in i.body %}
+          <p>{{ para | strip_newlines | strip | smartify }}</p>
+          {%- endfor %}
+        </div>
+      </div>
+
+      {%- if i.gallery.enabled and i.gallery.photos.size > 0 %}
+      <ul class="c-gallery" role="list">
+        {%- for photo in i.gallery.photos %}
+        <li class="c-gallery__item{% if photo.feature %} c-gallery__item--feature{% endif %}" data-reveal>
+          {%- if photo.feature -%}{%- assign photo_sizes = "(max-width: 860px) 90vw, 560px" -%}{%- else -%}{%- assign photo_sizes = "(max-width: 860px) 45vw, 280px" -%}{%- endif %}
+          <figure class="c-gallery__figure">
+            {% include picture.html
+               basename=photo.basename
+               widths=photo.widths
+               width=photo.width
+               height=photo.height
+               alt=photo.alt
+               sizes=photo_sizes
+               class="c-gallery__img" %}
+            {%- if photo.caption %}
+            <figcaption class="c-gallery__caption">{{ photo.caption | smartify }}</figcaption>
+            {%- endif %}
+          </figure>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </div>
+</section>

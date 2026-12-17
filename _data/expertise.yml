@@ -1,0 +1,37 @@
+# Areas of expertise. Each entry renders as a card.
+# `icon` is any name defined in _includes/icon.html.
+- title: Strategic Technical Sales
+  icon: target
+  description: >-
+    Enterprise discovery, technical strategy, solution evaluations, executive
+    engagement, adoption and expansion.
+
+- title: Security & Identity
+  icon: shield-check
+  description: >-
+    Secrets management, non-human identity, workload authentication,
+    encryption, zero trust and security automation.
+
+- title: Cloud & Infrastructure
+  icon: cloud-cog
+  description: >-
+    Infrastructure as code, hybrid cloud architecture, governance,
+    provisioning and infrastructure lifecycle management.
+
+- title: API Management
+  icon: waypoints
+  description: >-
+    Enterprise API gateways, API security, integration architecture and
+    developer enablement.
+
+- title: Platform Engineering
+  icon: layers
+  description: >-
+    Internal developer platforms, Kubernetes, CI/CD, infrastructure automation
+    and developer experience.
+
+- title: AI & Emerging Technology
+  icon: sparkles
+  description: >-
+    Agentic workflows, Model Context Protocol (MCP), AI integration and
+    infrastructure automation.

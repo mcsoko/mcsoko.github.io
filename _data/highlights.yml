@@ -1,0 +1,61 @@
+# ---------------------------------------------------------------------------
+# Career highlights.
+#
+# `section` controls the heading and intro copy; `items` is the list.
+# These are qualitative statements only — no figures, customer names or
+# revenue data. Quantitative metrics belong in _data/stats.yml.
+# ---------------------------------------------------------------------------
+heading: Career highlights
+kicker: Track record
+intro: >-
+  A view of the work rather than the job description — where I have made a
+  difference, and the kind of problems I am drawn to.
+
+items:
+  - title: Two decades in enterprise technology
+    description: >-
+      More than 20 years spanning infrastructure, security, platform
+      engineering and strategic technical sales.
+    icon: briefcase
+
+  - title: Strategic enterprise engagements
+    description: >-
+      Technical sales experience with large enterprise customers, from first
+      discovery conversation through production adoption.
+    icon: target
+
+  - title: Complex, multimillion-dollar programs
+    description: >-
+      Experience leading the technical side of significant, multi-stakeholder
+      enterprise engagements.
+    icon: compass
+
+  - title: Consistent evaluation outcomes
+    description: >-
+      A strong record in technical evaluations and the sales cycles that
+      depend on them.
+    icon: circle-check
+
+  - title: Internal developer platforms
+    description: >-
+      Architected and built enterprise internal developer platforms that
+      teams actually shipped on.
+    icon: layers
+
+  - title: API management and security architecture
+    description: >-
+      Enterprise API gateway, integration and security architecture across a
+      large regulated organization.
+    icon: waypoints
+
+  - title: Growing other engineers
+    description: >-
+      Mentoring and onboarding Solutions Engineers, and sharing what I have
+      learned along the way.
+    icon: check
+
+  - title: AI-driven infrastructure automation
+    description: >-
+      Ongoing exploration and prototyping of agentic workflows applied to
+      infrastructure provisioning and lifecycle management.
+    icon: sparkles

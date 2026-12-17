@@ -1,0 +1,6 @@
+Drop the résumé PDF in this directory as:
+
+    michael-sokolowski-resume.pdf
+
+Then set `resume.available: true` in _data/profile.yml. Every résumé
+link and button on the site appears automatically. Nothing else to change.

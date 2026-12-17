@@ -1,0 +1,25 @@
+{%- assign p = site.data.profile -%}
+{%- assign socials = site.data.social | where: "enabled", true -%}
+<footer class="c-footer">
+  <div class="l-container c-footer__inner">
+    <div class="c-footer__identity">
+      <span class="c-footer__name">{{ p.name }}</span>
+      <span class="c-footer__meta">{{ p.label }}{% if p.location %} &middot; {{ p.location }}{% endif %}</span>
+    </div>
+
+    <ul class="c-footer__links">
+      {%- for s in socials -%}
+      <li>
+        <a class="c-icon-link" href="{{ s.url }}"{% unless s.id == 'email' %} target="_blank" rel="noopener me"{% endunless %}>
+          {% include icon.html name=s.icon size=18 %}
+          <span class="u-visually-hidden">{{ s.label }}</span>
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+
+    <p class="c-footer__legal">
+      &copy; <span data-current-year>{{ site.time | date: '%Y' }}</span> {{ p.name }}
+    </p>
+  </div>
+</footer>

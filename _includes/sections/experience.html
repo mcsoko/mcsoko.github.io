@@ -1,0 +1,44 @@
+{%- assign s = site.data.sections.experience -%}
+{%- assign p = site.data.profile -%}
+<section class="l-section l-section--alt" id="experience">
+  <div class="l-container">
+    {%- if p.resume.available %}{% assign exp_intro = s.intro %}{% else %}{% assign exp_intro = nil %}{% endif %}
+    {% include section-head.html heading=s.heading intro=exp_intro %}
+
+    <ol class="c-timeline" role="list">
+      {%- for job in site.data.experience %}
+      <li class="c-timeline__item{% if job.current %} is-current{% endif %}" data-reveal>
+        <div class="c-timeline__marker" aria-hidden="true"></div>
+        <div class="c-timeline__body">
+          <p class="c-timeline__period">
+            {{ job.period }}
+            {%- if job.current %}<span class="c-badge">Current</span>{% endif %}
+          </p>
+          <h3 class="c-timeline__role">{{ job.role | smartify }}</h3>
+          <p class="c-timeline__company">{{ job.company | smartify }}</p>
+          {%- if job.role_note %}
+          <p class="c-timeline__note">{{ job.role_note | strip_newlines | strip | smartify }}</p>
+          {%- endif %}
+          <p class="c-timeline__summary">{{ job.summary | strip_newlines | strip | smartify }}</p>
+          {%- if job.points %}
+          <ul class="c-taglist" role="list">
+            {%- for point in job.points %}
+            <li class="c-tag">{{ point | smartify }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+
+    {%- if p.resume.available %}
+    <p class="c-section-foot" data-reveal>
+      <a class="c-link-arrow" href="{{ p.resume.path | relative_url }}">
+        <span>Full employment history in the résumé</span>
+        {% include icon.html name="arrow-up-right" size=16 %}
+      </a>
+    </p>
+    {%- endif %}
+  </div>
+</section>

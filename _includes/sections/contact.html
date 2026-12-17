@@ -1,0 +1,44 @@
+{%- assign s = site.data.sections.contact -%}
+{%- assign p = site.data.profile -%}
+{%- assign socials = site.data.social | where: "enabled", true -%}
+<section class="l-section l-section--contact" id="contact">
+  <div class="c-starfield c-starfield--soft" aria-hidden="true">
+    <div class="c-starfield__layer c-starfield__layer--far"></div>
+    <div class="c-starfield__glow c-starfield__glow--bottom"></div>
+  </div>
+
+  <div class="l-container c-contact">
+    <div class="c-contact__head" data-reveal>
+      <h2 class="c-contact__title">{{ s.heading | smartify }}</h2>
+      <p class="c-contact__text">{{ s.body | strip_newlines | strip | smartify }}</p>
+    </div>
+
+    <ul class="c-contact__list" role="list">
+      {%- for social in socials %}
+      <li data-reveal>
+        <a class="c-contact-card" href="{{ social.url }}"{% unless social.id == 'email' %} target="_blank" rel="noopener me"{% endunless %}>
+          <span class="c-contact-card__icon" aria-hidden="true">{% include icon.html name=social.icon size=20 %}</span>
+          <span class="c-contact-card__body">
+            <span class="c-contact-card__label">{{ social.label }}</span>
+            <span class="c-contact-card__handle">{{ social.handle }}</span>
+          </span>
+          <span class="c-contact-card__chev" aria-hidden="true">{% include icon.html name="arrow-up-right" size=16 %}</span>
+        </a>
+      </li>
+      {%- endfor %}
+
+      {%- if p.resume.available %}
+      <li data-reveal>
+        <a class="c-contact-card" href="{{ p.resume.path | relative_url }}">
+          <span class="c-contact-card__icon" aria-hidden="true">{% include icon.html name="arrow-down-to-line" size=20 %}</span>
+          <span class="c-contact-card__body">
+            <span class="c-contact-card__label">Résumé</span>
+            <span class="c-contact-card__handle">PDF download</span>
+          </span>
+          <span class="c-contact-card__chev" aria-hidden="true">{% include icon.html name="arrow-up-right" size=16 %}</span>
+        </a>
+      </li>
+      {%- endif %}
+    </ul>
+  </div>
+</section>

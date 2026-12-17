@@ -1,0 +1,9 @@
+{%- comment -%}
+  Section heading block. Params: heading, intro, level (default h2), align
+{%- endcomment -%}
+<header class="c-section-head{% if include.align %} c-section-head--{{ include.align }}{% endif %}" data-reveal>
+  <h2 class="c-section-head__title">{{ include.heading | smartify }}</h2>
+  {%- if include.intro %}
+  <p class="c-section-head__intro">{{ include.intro | strip_newlines | strip | smartify }}</p>
+  {%- endif %}
+</header>

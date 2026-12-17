@@ -1,0 +1,66 @@
+{%- assign s = site.data.sections.projects -%}
+{%- assign projects = site.data.projects | where: "published", true -%}
+{%- if projects.size > 0 %}
+<section class="l-section" id="projects">
+  <div class="l-container">
+    {% include section-head.html heading=s.heading intro=s.intro %}
+
+    <ul class="c-grid c-grid--projects" role="list">
+      {%- for project in projects %}
+      <li class="c-project" data-reveal>
+        {%- if project.image and project.image.basename %}
+        <div class="c-project__media">
+          {% include picture.html
+             basename=project.image.basename
+             widths=project.image.widths
+             width=project.image.width
+             height=project.image.height
+             alt=project.image.alt
+             sizes="(max-width: 760px) 100vw, 400px"
+             class="c-project__img" %}
+        </div>
+        {%- endif %}
+
+        <div class="c-project__body">
+          <div class="c-project__head">
+            <h3 class="c-project__title">{{ project.name | smartify }}</h3>
+            {%- if project.status %}<span class="c-badge c-badge--muted">{{ project.status }}</span>{% endif %}
+          </div>
+
+          <p class="c-project__text">{{ project.summary | strip_newlines | strip | smartify }}</p>
+
+          {%- if project.tags and project.tags.size > 0 %}
+          <ul class="c-taglist" role="list">
+            {%- for tag in project.tags %}
+            <li class="c-tag c-tag--mono">{{ tag }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+
+          {%- if project.diagram and project.diagram.src %}
+          <figure class="c-project__diagram">
+            <img src="{{ project.diagram.src | relative_url }}" alt="{{ project.diagram.alt | strip_newlines | strip | escape }}" loading="lazy" decoding="async">
+          </figure>
+          {%- endif %}
+
+          {%- if project.repo_url or project.demo_url %}
+          <p class="c-project__links">
+            {%- if project.repo_url %}
+            <a class="c-link-arrow" href="{{ project.repo_url }}" target="_blank" rel="noopener">
+              {% include icon.html name="github" size=16 %}<span>Source</span>
+            </a>
+            {%- endif %}
+            {%- if project.demo_url %}
+            <a class="c-link-arrow" href="{{ project.demo_url }}" target="_blank" rel="noopener">
+              {% include icon.html name="external-link" size=16 %}<span>Live demo</span>
+            </a>
+            {%- endif %}
+          </p>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

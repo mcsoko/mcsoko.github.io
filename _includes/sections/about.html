@@ -1,0 +1,24 @@
+{%- assign s = site.data.sections.about -%}
+{%- assign p = site.data.profile -%}
+<section class="l-section" id="about">
+  <div class="l-container">
+    <div class="c-about">
+      <div class="c-about__head">
+        {% include section-head.html heading=s.heading %}
+      </div>
+      <div class="c-about__body c-prose" data-reveal>
+        {%- for para in s.body %}
+        <p>{{ para | strip_newlines | strip | smartify }}</p>
+        {%- endfor %}
+        {%- if p.resume.available %}
+        <p class="c-about__cta">
+          <a class="c-link-arrow" href="{{ p.resume.path | relative_url }}">
+            <span>Read the full résumé</span>
+            {% include icon.html name="arrow-up-right" size=16 %}
+          </a>
+        </p>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>

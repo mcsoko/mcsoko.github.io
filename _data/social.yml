@@ -1,0 +1,32 @@
+# Social and contact links.
+# Only entries with `enabled: true` are rendered. Nothing here is invented —
+# every enabled URL has been verified to resolve.
+- id: linkedin
+  enabled: true
+  label: LinkedIn
+  handle: in/mikesoko
+  url: https://www.linkedin.com/in/mikesoko/
+  icon: linkedin
+  primary: true          # highlighted in the nav bar and contact section
+
+- id: github
+  enabled: true
+  label: GitHub
+  handle: "@mcsoko"
+  url: https://github.com/mcsoko
+  icon: github
+
+- id: email
+  enabled: true
+  label: Email
+  handle: mcsoko@mcsoko.com
+  url: mailto:mcsoko@mcsoko.com
+  icon: mail
+
+# Disabled by default. Flip to true if you want it on the site.
+- id: x
+  enabled: false
+  label: X
+  handle: "@mcsoko"
+  url: https://x.com/mcsoko
+  icon: external-link

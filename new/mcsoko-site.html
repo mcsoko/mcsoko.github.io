@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Michael Sokolowski — Principal Infrastructure Architect</title>
+<title>Michael Sokolowski — Platform Architect & Strategic Solution Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-  --red: #C4283A; --red-light: #D4434F;
-  --bg: #FAFAF8; --bg-warm: #F5F3EF; --bg-code: #F0EDE8;
-  --text: #1A1A1A; --text-body: #3D3D3D; --text-muted: #6B6B6B;
-  --text-caption: #8A8A8A; --border: #E0DCD4; --border-light: #EBE8E2;
+  --red: #4F46E5; --red-light: #6366F1;
+  --bg: #F8FAFC; --bg-warm: #F0F4FF; --bg-code: #E0E7FF;
+  --text: #0F172A; --text-body: #1E293B; --text-muted: #64748B;
+  --text-caption: #94A3B8; --border: #CBD5E1; --border-light: #E2E8F0;
   --serif: 'Playfair Display', Georgia, serif;
   --sans: 'Source Sans 3', -apple-system, sans-serif;
   --mono: 'JetBrains Mono', 'SF Mono', monospace;
   --max-w: 820px;
-  --pink: #C4283A; --cyan: #1A6B7A; --purple: #6B3FA0;
-  --green: #2D7A4F; --orange: #B87333; --yellow: #9A7B2D;
-  --ice: #4A6B8A; --cmd-red: #A03030;
+  --pink: #4F46E5; --cyan: #0284C7; --purple: #7C3AED;
+  --green: #059669; --orange: #D97706; --yellow: #B45309;
+  --ice: #0369A1; --cmd-red: #7C3AED;
 }
 html { scroll-behavior: smooth; }
 body {
@@ -34,7 +34,7 @@ body {
 }
 #header {
   position: fixed; top: 2px; left: 0; right: 0; z-index: 50;
-  height: 48px; background: rgba(250,250,248,0.97);
+  height: 48px; background: rgba(248,250,252,0.97);
   border-bottom: 1px solid var(--border-light);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   display: flex; align-items: center; padding: 0 28px;
@@ -249,8 +249,8 @@ details.ed-card[open] summary::after { transform: rotate(90deg); }
   border-radius: 4px; font-size: 11px; font-family: var(--mono);
   cursor: default; margin: 2px 1px; border: 1px solid; transition: all 0.2s; white-space: nowrap;
 }
-.node-agent { background: rgba(196,40,58,0.06); border-color: rgba(196,40,58,0.25); color: var(--pink); }
-.node-skill { background: rgba(26,107,122,0.06); border-color: rgba(26,107,122,0.25); color: var(--cyan); }
+.node-agent { background: rgba(79,70,229,0.06); border-color: rgba(79,70,229,0.25); color: var(--pink); }
+.node-skill { background: rgba(2,132,199,0.06); border-color: rgba(2,132,199,0.25); color: var(--cyan); }
 .node-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
 .phase-box {
   background: white; border: 1px solid var(--border); border-radius: 8px;
@@ -262,7 +262,7 @@ details.ed-card[open] summary::after { transform: rotate(90deg); }
 .step-note { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
 #nav-bar {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
-  height: 56px; background: #FAFAF8; border-top: 1px solid #E0DFDB;
+  height: 56px; background: #F8FAFC; border-top: 1px solid #CBD5E1;
   box-shadow: 0 -2px 12px rgba(0,0,0,0.04);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--sans); transition: transform 0.3s ease, opacity 0.3s ease;
@@ -308,7 +308,7 @@ details.ed-card[open] summary::after { transform: rotate(90deg); }
   text-transform: uppercase; padding: 3px 9px; border-radius: 4px;
   border: 1px solid var(--border); color: var(--text-muted); background: var(--bg-warm);
 }
-.tag.red { border-color: rgba(196,40,58,0.3); color: var(--red); background: rgba(196,40,58,0.04); }
+.tag.red { border-color: rgba(79,70,229,0.3); color: var(--red); background: rgba(79,70,229,0.04); }
 .contact-row { display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
 .contact-card {
   border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px;
@@ -318,7 +318,7 @@ details.ed-card[open] summary::after { transform: rotate(90deg); }
 .contact-card:hover { border-color: var(--red); }
 .contact-icon {
   width: 38px; height: 38px; border-radius: 7px;
-  background: rgba(196,40,58,0.06); border: 1px solid rgba(196,40,58,0.2);
+  background: rgba(79,70,229,0.06); border: 1px solid rgba(79,70,229,0.2);
   display: flex; align-items: center; justify-content: center;
   font-size: 16px; flex-shrink: 0; font-family: var(--mono); font-weight: 700; color: var(--red);
 }
@@ -330,8 +330,8 @@ details.ed-card[open] summary::after { transform: rotate(90deg); }
 .exp-badge {
   display: inline-block; font-family: var(--mono); font-size: 9px; letter-spacing: 1px;
   text-transform: uppercase; padding: 2px 7px; border-radius: 3px;
-  border: 1px solid rgba(196,40,58,0.3); color: var(--red);
-  background: rgba(196,40,58,0.04); margin-left: 8px; vertical-align: middle;
+  border: 1px solid rgba(79,70,229,0.3); color: var(--red);
+  background: rgba(79,70,229,0.04); margin-left: 8px; vertical-align: middle;
 }
 .divider-line { border: none; border-top: 1px solid var(--border-light); margin: 0; }
 .cert-card {
@@ -417,7 +417,9 @@ details.ed-card[open] summary::after { transform: rotate(90deg); }
 <!-- LANDING -->
 <div id="landing">
   <img src="https://mcsoko.com/assets/images/headshot.png" alt="Michael Sokolowski" class="headshot" onerror="this.style.display='none'">
-  <div class="landing-eyebrow">Principal Infrastructure Architect</div>
+  <div class="landing-eyebrow">Platform Architect • Strategic Solution Engineer</div>
+    <div class="landing-eyebrow">Husband | Father | Geek | Woodworker</div>
+  
   <h1 class="landing-headline">Building platforms<br>that scale. Leading<br>teams that last.</h1>
   <p class="landing-body">Platform engineering, DevOps, and cloud computing — designed to make a tangible impact on the business and the people who build it.</p>
   <div class="landing-ctas">
@@ -451,7 +453,7 @@ details.ed-card[open] summary::after { transform: rotate(90deg); }
 <div class="chapter-divider" id="about">
   <div class="chapter-number">01 · About</div>
   <h2 class="chapter-title">More Than a Resume</h2>
-  <p class="chapter-subtitle">A Principal Infrastructure Architect who believes the best systems are built by people who care — about the code, the craft, and each other.</p>
+  <p class="chapter-subtitle">A Platform Architect and Strategic Solution Engineer who believes the best systems are built by people who care — about the code, the craft, and each other.</p>
 </div>
 
 <div class="subsection" id="about-summary">
@@ -944,10 +946,10 @@ const searchItems = [
 ];
 
 const typeColors = {
-  skill: { color: '#1A6B7A', bg: 'rgba(26,107,122,0.08)' },
-  cert: { color: '#6B3FA0', bg: 'rgba(107,63,160,0.08)' },
-  section: { color: '#C4283A', bg: 'rgba(196,40,58,0.08)' },
-  personal: { color: '#B87333', bg: 'rgba(184,115,51,0.08)' }
+  skill: { color: '#0284C7', bg: 'rgba(2,132,199,0.08)' },
+  cert: { color: '#7C3AED', bg: 'rgba(124,58,237,0.08)' },
+  section: { color: '#4F46E5', bg: 'rgba(79,70,229,0.08)' },
+  personal: { color: '#059669', bg: 'rgba(5,150,105,0.08)' }
 };
 
 let searchSelected = -1;

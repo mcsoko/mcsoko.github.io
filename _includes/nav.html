@@ -1,0 +1,48 @@
+{%- assign p = site.data.profile -%}
+{%- assign published_projects = site.data.projects | where: "published", true -%}
+{%- assign primary_social = site.data.social | where: "primary", true | first -%}
+
+<header class="c-header" id="site-header" data-header>
+  <div class="l-container c-header__inner">
+
+    <a class="c-wordmark" href="{{ '/' | relative_url }}" aria-label="{{ p.wordmark }} — {{ p.name }}, home">
+      <span class="c-wordmark__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="30" height="30" focusable="false" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+          <path d="M17 46V20l15 17 15-17v26" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="c-wordmark__text">{{ p.wordmark }}</span>
+    </a>
+
+    <button class="c-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="c-nav-toggle__icon" data-nav-icon-open>{% include icon.html name="menu" size=22 %}</span>
+      <span class="c-nav-toggle__icon" data-nav-icon-close hidden>{% include icon.html name="x" size=22 %}</span>
+      <span class="u-visually-hidden" data-nav-toggle-label>Open menu</span>
+    </button>
+
+    <nav class="c-nav" id="site-nav" aria-label="Primary" data-nav>
+      <ul class="c-nav__list">
+        {%- for item in site.data.nav -%}
+          {%- assign show = true -%}
+          {%- if item.section == 'projects' and published_projects.size == 0 -%}{%- assign show = false -%}{%- endif -%}
+          {%- if show -%}
+          <li class="c-nav__item">
+            <a class="c-nav__link" href="{{ '/' | relative_url }}#{{ item.section }}" data-nav-link="{{ item.section }}">{{ item.label }}</a>
+          </li>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if primary_social -%}
+        <li class="c-nav__item c-nav__item--cta">
+          <a class="c-btn c-btn--ghost c-btn--sm" href="{{ primary_social.url }}" target="_blank" rel="noopener me">
+            {% include icon.html name=primary_social.icon size=17 %}
+            <span>{{ primary_social.label }}</span>
+          </a>
+        </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+  </div>
+</header>
+<div class="c-nav-scrim" data-nav-scrim hidden></div>

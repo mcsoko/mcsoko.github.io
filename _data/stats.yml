@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------------------
+# Professional statistics strip.
+#
+# HOW THIS WORKS
+#   * Only entries with `enabled: true` are rendered.
+#   * The whole strip is hidden unless at least `min_to_show` entries are
+#     enabled, so it never renders as a lonely single number.
+#   * Nothing in here is invented. Everything currently disabled is a
+#     placeholder waiting on a figure you have verified and are comfortable
+#     publishing. Fill in `value`, set `enabled: true`, done.
+#
+# DO NOT publish confidential revenue, quota, customer counts or any figure
+# tied to a specific employer's non-public results.
+# ---------------------------------------------------------------------------
+min_to_show: 3
+
+items:
+  - id: years
+    enabled: true
+    value: "20+"
+    label: Years in enterprise technology
+    note: Verified — matches the positioning used throughout the site.
+
+  - id: sides
+    enabled: false
+    value: "2"
+    label: Sides of the enterprise table
+    note: >-
+      Derived, not measured: buyer (UScellular) and builder/vendor
+      (HashiCorp). Set enabled: false if you would rather not frame it
+      this way.
+
+  - id: disciplines
+    enabled: false
+    value: "6"
+    label: Core areas of practice
+    note: >-
+      Derived from _data/expertise.yml, not an independently measured
+      statistic. Update the value if that list changes.
+
+  # ---- Placeholders: add a verified figure, then set enabled: true ---------
+  - id: engagements
+    enabled: false
+    value: ""            # e.g. "40+"
+    label: Enterprise engagements led
+    note: Needs a figure you can stand behind publicly.
+
+  - id: platform_teams
+    enabled: false
+    value: ""            # e.g. "200+"
+    label: Engineers served by platforms I built
+    note: Needs verification before publishing.
+
+  - id: certifications
+    enabled: false
+    value: ""            # e.g. "5"
+    label: Active industry certifications
+    note: >-
+      The previous site listed AWS, VMware and SAFe Agile certifications.
+      Confirm which are current before enabling.

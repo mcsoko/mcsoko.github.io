@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------------------
+# Core identity and hero content.
+# Edit this file to change the headline, positioning statement or photograph.
+# ---------------------------------------------------------------------------
+
+name: Michael Sokolowski
+# Shown in the nav bar. Keep it short.
+wordmark: MCSOKO
+
+# The professional label above the name in the hero (small, letterspaced).
+label: Senior Solutions Engineer
+
+# Secondary headline directly under the name.
+subhead: Senior Solutions Engineer at HashiCorp, an IBM company
+
+# The one-line value proposition.
+value_proposition: Bridging enterprise technology and business outcomes.
+
+# Hero supporting copy. Each list item renders as its own paragraph.
+intro:
+  - >-
+    More than 20 years of enterprise technology experience, spanning
+    infrastructure architecture, security, platform engineering and strategic
+    technical sales.
+  - >-
+    Before moving into technical sales I spent years as the customer, most
+    recently as a Principal Infrastructure Architect, so I bring a buyer's
+    perspective to helping large enterprises evaluate, adopt and realize value
+    from complex technology.
+
+location: Chicago, Illinois
+
+# --- Profile photograph -----------------------------------------------------
+# Optimized derivatives live in assets/img/. Originals are kept in
+# assets/images/ (excluded from the build). To swap the photo, drop a new
+# square source image in and regenerate the sizes listed in the README.
+photo:
+  enabled: true
+  basename: headshot        # assets/img/{basename}-{width}.{webp,jpg}
+  widths: [400, 560, 800, 1120]
+  width: 1120            # intrinsic size of the largest derivative
+  height: 1120
+  alt: Michael Sokolowski
+
+# --- Résumé -----------------------------------------------------------------
+# Set available: true once a PDF exists at the path below. While it is false,
+# every résumé link and button on the site is hidden automatically.
+resume:
+  available: false
+  path: /assets/resume/michael-sokolowski-resume.pdf
+  label: View Résumé

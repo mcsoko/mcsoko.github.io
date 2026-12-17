@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}" class="no-js">
+<head>
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  {%- include head.html -%}
+</head>
+<body class="{{ page.body_class | default: 'page' }}">
+  <a class="c-skip-link" href="#main">Skip to main content</a>
+  {%- include nav.html -%}
+  <main id="main" tabindex="-1">
+    {{ content }}
+  </main>
+  {%- include footer.html -%}
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+</body>
+</html>

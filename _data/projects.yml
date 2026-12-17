@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# Technical projects.
+#
+# IMPORTANT
+#   * Only entries with `published: true` are rendered.
+#   * If no project is published, the entire section AND its navigation link
+#     disappear. Nothing below is shown as finished work until you say so.
+#   * Everything published here must use independently developed material,
+#     public technologies and synthetic or otherwise non-confidential data.
+#
+# FIELDS
+#   name        (required)  Project title
+#   summary     (required)  One or two sentences
+#   tags        (optional)  Technology tags
+#   published   (required)  true -> visible on the site
+#   status      (optional)  Small label, e.g. "Reference architecture"
+#   image       (optional)  { basename, widths, alt } under assets/img/
+#   diagram     (optional)  { src, alt } architecture diagram under assets/img/
+#   repo_url    (optional)  GitHub link
+#   demo_url    (optional)  Live demo link
+#   Empty/absent optional fields simply do not render — no broken links.
+# ---------------------------------------------------------------------------
+
+- name: Agentic Infrastructure Hub
+  published: false
+  status: In progress
+  summary: >-
+    An exploration of AI-driven infrastructure provisioning and lifecycle
+    management using agentic workflows, MCP and infrastructure automation.
+  tags: [Model Context Protocol, Terraform, Agentic workflows, Go]
+  image:
+  diagram:
+  repo_url:
+  demo_url:
+
+- name: Enterprise API Platform
+  published: false
+  status: In progress
+  summary: >-
+    A reference architecture demonstrating enterprise API management, gateway
+    capabilities, security, governance and infrastructure as code.
+  tags: [API gateway, OAuth 2.0, Kubernetes, Terraform]
+  image:
+  diagram:
+  repo_url:
+  demo_url:
+
+- name: Cloud Security Architecture
+  published: false
+  status: In progress
+  summary: >-
+    An exploration of cloud security posture, workload identity, risk
+    prioritization and security automation.
+  tags: [Workload identity, Vault, AWS, Policy as code]
+  image:
+  diagram:
+  repo_url:
+  demo_url:

@@ -1,0 +1,16 @@
+{%- assign s = site.data.sections.expertise -%}
+<section class="l-section" id="expertise">
+  <div class="l-container">
+    {% include section-head.html heading=s.heading intro=s.intro %}
+
+    <ul class="c-grid c-grid--cards" role="list">
+      {%- for item in site.data.expertise %}
+      <li class="c-card" data-reveal>
+        <span class="c-card__icon" aria-hidden="true">{% include icon.html name=item.icon size=22 %}</span>
+        <h3 class="c-card__title">{{ item.title | smartify }}</h3>
+        <p class="c-card__text">{{ item.description | strip_newlines | strip | smartify }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

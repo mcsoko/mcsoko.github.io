@@ -1,25 +1,26 @@
 ---
-permalink: /404.html
 layout: default
+title: Page not found
+description: The page you were looking for could not be found on mcsoko.com.
+permalink: /404.html
+sitemap: false
 ---
-
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>
+<section class="c-hero c-hero--compact" id="top">
+  <div class="c-starfield" aria-hidden="true">
+    <div class="c-starfield__layer c-starfield__layer--far"></div>
+    <div class="c-starfield__layer c-starfield__layer--near"></div>
+    <div class="c-starfield__glow"></div>
+  </div>
+  <div class="l-container c-hero__inner c-hero__inner--single">
+    <div class="c-hero__content">
+      <h1 class="c-hero__name">Lost in space.</h1>
+      <p class="c-hero__value">That page isn&rsquo;t here.</p>
+      <div class="c-hero__intro">
+        <p>The link may be out of date, or the page may have moved. Everything worth finding is on the homepage.</p>
+      </div>
+      <div class="c-hero__actions">
+        <a class="c-btn c-btn--primary" href="{{ '/' | relative_url }}">Back to the homepage</a>
+      </div>
+    </div>
+  </div>
+</section>
