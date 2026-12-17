@@ -17,15 +17,15 @@ body:
 gallery:
   enabled: true
   photos:
-    - basename: family
+    - basename: family-illustration
       feature: true          # spans the full gallery width
       widths: [600, 1200]
       width: 1200
       height: 1200
       alt: >-
-        Michael standing outdoors with his family, holding one of his young
-        children, in a black-and-white portrait.
-      caption: My family
+        A whimsical felted-wool illustration of Michael and his family
+        standing together on a sandy beach path at sunset.
+      caption: My family, in felt
     - basename: wood-jewelry-stand
       widths: [600, 1200]
       width: 1200

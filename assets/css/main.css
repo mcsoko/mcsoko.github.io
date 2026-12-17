@@ -959,7 +959,7 @@ main:focus { outline: none; }
 .c-gallery__img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 
 .c-gallery__item--feature { grid-column: 1 / -1; }
-.c-gallery__item--feature .c-gallery__img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
+.c-gallery__item--feature .c-gallery__img { aspect-ratio: 1; }
 
 .c-gallery__caption {
   padding: 0.75rem 0.9375rem 0.875rem;
