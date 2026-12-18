@@ -8,26 +8,29 @@
   period: "2025 – Present"
   current: true
   summary: >-
-    The technical expert on the sales team for large companies across the
-    Chicago region. I help them understand HashiCorp's software for
-    automating and securing their systems, try it out and put it to work.
+    Technical lead for strategic enterprise accounts across the Chicago
+    region, focused on infrastructure automation, secrets management,
+    non-human identity and security. I partner with account executives from
+    first discovery through evaluation, adoption and expansion.
 
 - company: UScellular
   role: Principal Infrastructure Architect
   period: "2004 – 2025"
   current: false
   role_note: >-
-    Started in desktop support and grew through server administration,
+    Started in level-2 desktop support and grew through server administration,
     engineering and architecture over 21 years.
   summary: >-
-    Designed the systems behind a large wireless carrier, built a team that
-    made new technology easier for its developers to use and helped the
-    company move to the cloud.
+    Led infrastructure strategy and platform engineering for a large wireless
+    carrier: built an internal developer platform and the team behind it,
+    integrated Vault and Terraform with OpenShift for self-service secrets,
+    and helped design the company's AWS cloud foundation.
 
 - company: Safe Harbor Computers
   role: Solutions Engineer
   period: "2001 – 2004"
   current: false
   summary: >-
-    Helped customers choose the right technology and showed them how to use
-    it. My first taste of the work I do today.
+    Pre- and post-sales technical consulting: designing custom solutions,
+    running product demos and training customers. My first taste of the work
+    I do today.

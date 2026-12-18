@@ -3,19 +3,21 @@ about:
   heading: A little about me
   body:
     - >-
-      I help large companies figure out which technology to use, how to set
-      it up and how to make it work for the people who rely on it. My focus is
-      the behind-the-scenes systems that keep a business running: its
-      servers, its cloud and the security that protects them.
+      I'm a Senior Solutions Engineer at HashiCorp, an IBM company, and the
+      technical lead on the sales team for large enterprise customers. I help
+      them work through architecture decisions, run hands-on technical
+      evaluations and adopt tools like Terraform and Vault for infrastructure
+      automation and secrets management.
     - >-
-      I spent more than 20 years as the customer. I started on the help desk
-      and worked my way up to leading infrastructure architecture at a large
-      wireless carrier, so I know what it's like to be the one buying,
-      building and living with the technology.
+      Before that, I spent more than 20 years on the customer side. I started
+      in level-2 desktop support at a large wireless carrier and worked up through
+      server administration, infrastructure engineering and architecture to
+      Principal Infrastructure Architect, leading platform engineering, cloud
+      and API work. I know what it takes to buy, build and run technology in
+      a large organization.
     - >-
-      Today I'm a Senior Solutions Engineer at HashiCorp, an IBM company.
-      I'm the technical partner on the sales team, working with some of its
-      largest customers to understand what they need and help them succeed.
+      These days I'm especially interested in enterprise security, platform
+      engineering and how AI agents can safely automate infrastructure work.
     - >-
       Outside of work, I'm a husband, father and woodworker based in Madison,
       Wisconsin.
@@ -23,7 +25,7 @@ about:
 expertise:
   heading: What I do
   intro: >-
-    Most of my work comes down to a few things.
+    The areas where I spend most of my time.
 
 experience:
   heading: Where I've worked

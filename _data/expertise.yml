@@ -1,36 +1,37 @@
-# "What I do" cards. Plain language on purpose: anyone should be able to
-# follow it. `icon` is any name defined in _includes/icon.html.
-- title: Listen first
+# "What I do" cards. Technical enough to be specific, plain enough for anyone
+# to follow. `icon` is any name defined in _includes/icon.html.
+- title: Technical discovery
   icon: target
   description: >-
-    Learn what a company is trying to accomplish, what's getting in the way
-    and where technology can actually help.
+    Understand a customer's goals, current architecture and constraints, and
+    find where the right technology makes a real difference.
 
-- title: Design the plan
+- title: Solution architecture
   icon: compass
   description: >-
-    Map out how a new system fits with everything the company already has,
-    so the pieces work together.
+    Design how new platforms fit into existing environments, across cloud and
+    on-premises, with security and operations built in.
 
-- title: Prove it works
+- title: Technical evaluations
   icon: circle-check
   description: >-
-    Run hands-on demos and trials so teams can see a solution working in
-    their own world before they commit.
+    Run proofs of concept, workshops and demos that test a solution against a
+    customer's real requirements.
 
-- title: Keep things secure
+- title: Secrets and identity security
   icon: shield-check
   description: >-
-    Protect the digital keys and passwords that computer systems use to talk
-    to each other, a gap many companies overlook.
+    Secrets management, workload and non-human identity, and encryption:
+    protecting the credentials machines use to talk to each other.
 
-- title: Automate the busywork
+- title: Infrastructure automation
   icon: cloud-cog
   description: >-
-    Replace slow, manual setup with automation, so work that used to take
-    days takes minutes.
+    Infrastructure as code, self-service provisioning and cloud governance
+    that turn days of manual work into minutes.
 
-- title: Explore what's next
+- title: Platform engineering and AI
   icon: sparkles
   description: >-
-    Experiment with AI tools that can safely take on routine technology work.
+    Internal developer platforms, API management and agentic AI workflows,
+    using MCP to automate infrastructure safely.
